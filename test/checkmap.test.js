@@ -101,6 +101,9 @@ test("costs: one line per market, spot has no funding, an unknown part is said a
   assert.deepEqual(both.map((l) => [l.kind, l.total, l.parts.map((p) => p.name)]), [["spot", 0.13, ["fee", "slippage"]], ["futures", null, ["fee", "slippage", "funding"]]]);
   assert.equal(both[1].parts[2].pct, null);
   assert.deepEqual(costLines({}), []);                                  // an answer from before this field
+  const sale = costLines({ side: "bearish", costs: { spot: { fee_round_trip_pct: 0.14, slippage_round_trip_pct: 0.04, total_pct: 0.18 } } });
+  assert.deepEqual([sale[0].sell, sale[0].total, sale[0].parts.map((p) => p.pct)], [true, 0.09, [0.07, 0.02]]);     // selling what you hold is one order
+  assert.equal(costLines({ side: "bearish", costs: { futures: { ...leg, total_pct: 0.13 } } })[0].total, 0.13);    // a futures short is two
 });
 
 test("the form asks spot or futures, sends it only when chosen, and closes leverage on spot", () => {
