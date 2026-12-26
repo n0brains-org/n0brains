@@ -108,6 +108,7 @@ const jsT = {
   costUnknown: t("not known"),
   costBasis: t("Percent of the position, market orders in and out, fees of"),
   costBasisSell: t("Percent of the position, one market order, fees of"),
+  costBasisNoFee: t("Percent of the position, market orders in and out. The fee depends on your exchange: look it up there."),
   long: t("long"),
   short: t("short"),
   signupHref: navHref("/signup", locale),
@@ -342,7 +343,8 @@ const jsT = {
       const m = d.market || {};
       const read = m.how !== "given" ? T.readAs[m.how] || "" : m.kind === "futures" ? T.futuresHint : d.side === "bearish" ? T.readAs.spotShort : T.spotHint;
       return `<div class="ck-sec"><h3>${esc(T.costs)}</h3>${lines.map((l) => `<p class="ck-cost"><b>${esc(T.costNames[l.kind])}: ${esc(T.costTotal)} ${esc(val(l.total))}</b> <span>${l.parts.map((p) => `${esc(names[p.name])} ${esc(val(p.pct))}`).join(" · ")}</span></p>`).join("")}`
-        + `<p class="ck-fine">${esc(lines.every((l) => l.sell) ? T.costBasisSell : T.costBasis)} ${esc(venue)}. ${esc(read)}</p></div>`;
+        // a stock or a metal comes without a fee: then no exchange is named beside "not known"
+        + `<p class="ck-fine">${lines.every((l) => l.parts[0].pct == null) ? esc(T.costBasisNoFee) : `${esc(lines.every((l) => l.sell) ? T.costBasisSell : T.costBasis)} ${esc(venue)}.`} ${esc(read)}</p></div>`;
     }
     function mapHtml(d) {
       const m = layout(d, wide.matches ? 250 : 236, 19);
