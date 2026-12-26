@@ -186,7 +186,8 @@ Sign up: https://n0brains.com/signup
 | target_level | float\|null | Analytical target level. Data, not advice |
 | trade_quality_score | float | 0.0–1.0 composite (regime + confidence + corroboration) |
 | trade_quality_band | string | A+ ≥0.85, A ≥0.70, B ≥0.55, C ≥0.40, D below |
-| expected_move_pct | float\|null | Estimated move % based on S/R delta + ATR |
+| expected_move_pct | float\|null | Distance from the price at the signal to its support or resistance level, in % of price. Null when no level is within 5% |
+| expected_move_covers_cost | bool\|null | Whether that distance is larger than the measured round-trip cost of a trade. Null when the distance is not known |
 | regime_at_signal | string | risk-on / risk-off / range / squeeze |
 | manipulation_score | float | 0.0–1.0 coordination probability at signal time |
 | wallet_type | string\|null | Whale only: vc_institutional / smart_whale / market_maker / mev_arb / sniper / government |
