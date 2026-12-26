@@ -19,7 +19,7 @@ Most crypto signal services ask you to trust a backtest. n0brains publishes its 
 - **Win-rate scoreboard** (/charts/win-rate) — the measured per-type win-rate, excess return vs Bitcoin, sample size, and confidence interval, visualized; the demoted/failed types shown alongside with the reason.
 - **Market-state gauge** (/charts/market-state) — a live bull/bear/neutral directional consensus per coin, built from the signal types that pass the 30-day test and regime-vetoed. BTC + ETH free; Pro unlocks the drivers, invalidation level, and liquidation-map target.
 - **Liquidation heatmap** (/charts/liqmap) — REAL on-chain DEX positions (Hyperliquid + GMX) binned into liquidation clusters over time, plus a modeled CEX estimate from open-interest history, with price candles overlaid. Part of Pro: every coin and up to 180 days.
-- **Support/resistance** (/charts/levels) — order-book + pivot levels overlaid on live price; BTC/ETH free.
+- **Support/resistance** (/charts/levels) — zones from past price turns, on live price; BTC/ETH free.
 
 ## Delivery channels for agents
 
@@ -55,7 +55,7 @@ Sign up: https://n0brains.com/signup
 | $ | Funding & Liquidations | Multi-venue funding/open-interest positioning plus OKX public liquidation prints. |
 | ETH | On-Chain Flows | Large ETH/BTC transfers to/from exchanges. |
 | L/S | L/S Ratios | Bybit, Binance, Gate.io positioning data. |
-| SR | S/R Levels | Real-time support/resistance from the Hyperliquid order book. |
+| SR | S/R Levels | Support/resistance zones from past price turns and CME futures gaps. |
 | TG | Telegram | WatcherGuru, ZachXBT Investigations, and others. |
 | RSS | News & RSS | CoinDesk, Decrypt, CoinTelegraph, Reddit, Trump's Truth Social. |
 | CMC | CMC & Macro | CoinMarketCap price alerts, trending coins, Fear & Greed Index, DeFi TVL. |
@@ -91,7 +91,7 @@ Sign up: https://n0brains.com/signup
 | GET | /narrative/{coin} | Pro | Narrative heatmap for asset |
 | GET | /manipulation/{coin} | Pro | Manipulation score for asset |
 | GET | /trust/{coin} | Pro | Trust & scam score for token |
-| GET | /levels/{coin} | API Key (BTC, ETH), Pro (all) | S/R levels from Hyperliquid order book |
+| GET | /levels/{coin} | API Key (BTC, ETH), Pro (all) | S/R zones from past price turns and CME futures gaps |
 | GET | /indicators/{coin} | Pro | Technical indicators — RSI, MACD, SMA/EMA, Stochastic, Fibonacci, trend/momentum |
 | GET | /liquidation-map/{coin} | Pro | CEX estimated liquidation-cluster zones (modeled from OI + leverage) |
 | GET | /liqmap/{coin} | Pro | DEX real on-chain liquidation map — actual positions (Hyperliquid + GMX), exact liq prices |

@@ -31,10 +31,10 @@ const playbooks = [
     type: "hack",
     dirLabel: "short the named asset",
     title: "Security-event fade",
-    thesis: "When a hack / exploit signal fires on an asset, the market reprices down over the first day. In the ledger through 2026-07-17 the move came in the FIRST 24 HOURS and more than retraced by day 7, so this is strictly an intraday-to-24h play, never a swing short.",
+    thesis: "When a hack / exploit signal fires on an asset, the market reprices down over the first day. In our record up to July 2026 the move came in the FIRST 24 HOURS and was given back within a week, so this is strictly an intraday-to-24h play, never a swing short.",
     entry: "A hack signal on a named asset with conviction “strong” (free tier sees it 15 min delayed; Pro real-time). Corroborated events (corroborated: true) are the cleaner subset.",
     horizon: "24h — close at the horizon. The published stats are measured holding exactly that long.",
-    behavior: "Ledger through 2026-07-17 (entries since 2026-06-03): +0.48% avg excess vs BTC at 24h (n=255, t=2.4). Held to 7 days the same entries measure −2.2% excess (n=139), and −4.2% at 14 days — the edge does not just decay, it reverses. Exit discipline is the strategy.",
+    behavior: "The move belongs to the first day: entries held for a week or longer gave it back and more. Exit discipline is the strategy. Today's figures are in the boxes above.",
     prompt:
 `Watch n0brains for hack signals. API: https://api.n0brains.com, header X-API-Key: ${KEY}
 Every 5 minutes: GET /signals?signal_type=hack&urgency=high&limit=5
@@ -57,7 +57,7 @@ Rules:
     thesis: "After a leverage flush (cascade of forced liquidations), price tends to snap back once forced sellers are done. This is the fastest cell in the library — it is measured at the 4-hour horizon.",
     entry: "A deleverage signal with bullish direction and conviction “strong”. These fire after the cascade is measured, not during the knife.",
     horizon: "4h — this cell is measured at four hours, not a day. When it passes, take the bounce and be done.",
-    behavior: "Ledger through 2026-07-17: +0.26% avg excess vs BTC at 4h and 64% win rate (n=59 since 2026-06-03, t≈2.0 at both 4h and 24h). Small but consistent sample — the gate sizes the claim accordingly.",
+    behavior: "The bounce is small and short. It is measured at four hours, on fewer cases than the other cards. Today's figures are in the boxes above.",
     prompt:
 `Watch n0brains for post-cascade rebounds. API: https://api.n0brains.com, header X-API-Key: ${KEY}
 Every 5 minutes: GET /signals?signal_type=deleverage&limit=5
@@ -76,10 +76,10 @@ Rules:
     type: "whale_position",
     dirLabel: "follow bullish prints only",
     title: "Whale-position follow",
-    thesis: "Large on-chain / exchange position builds by tracked whales lean the market their way over the next day. In the ledger through 2026-07-17 the bullish side carried the edge and the bearish side did not. Which side passes changes over time: the status line above says whether the bullish side passes now, and this card stands down when it does not.",
+    thesis: "Large on-chain / exchange position builds by tracked whales lean the market their way over the next day. Which side passes changes over time: the status line above says whether the bullish side passes now, and this card stands down when it does not.",
     entry: "A whale_position signal, bullish direction, conviction “strong”. Skip bearish prints entirely as trade triggers.",
     horizon: "24h — measured at the one-day horizon, held to the horizon.",
-    behavior: "Ledger through 2026-07-17: bullish side +0.11% excess at 24h with 57% win rate (n=687, t=2.2); the bearish side measures −0.16% at 24h (t=−2.9) and degrades brutally at swing horizons (−6.6% excess at 7d). Later windows can and do differ.",
+    behavior: "The two sides behave differently: following bullish prints and following bearish prints are measured apart, and which one passes changes over time. Today's figures are in the boxes above.",
     prompt:
 `Track whale positioning with n0brains. API: https://api.n0brains.com, header X-API-Key: ${KEY}
 Every 10 minutes: GET /signals?signal_type=whale_position&limit=10
@@ -125,9 +125,6 @@ Rules:
           live exit corpus is large enough to defend them, and not before. Frame risk with
           <a href="/docs#get-levels-coin">/levels</a> zones and
           <a href="/check">/check</a>'s stop-geometry flags.</li>
-        <li><strong>Dated behavior notes.</strong> Prose findings cite the forward ledger through
-          <strong>2026-07-17</strong> (entries since 2026-06-03, the current clean-measurement floor).
-          Live numbers in the stat blocks supersede them.</li>
       </ul>
     </div>
 
@@ -159,23 +156,22 @@ Rules:
 
     <div class="card">
       <h2 id="anti-playbooks">What the record says not to do</h2>
-      <p>The same ledger that proves the playbooks above measures these as negative-edge behaviors.
+      <p>The same record measured these as losing behaviors.
       Knowing them is worth as much as the playbooks:</p>
       <ul>
-        <li><strong>Chasing listings.</strong> Buying listing announcements measures ~<code>−0.3%</code> to
-          <code>−0.5%</code> excess at every horizon we track (and worse net of the pop you pay up for).</li>
-        <li><strong>Buying funding squeezes.</strong> Bullish funding signals measure <code>−0.67%</code>
-          excess at 24h (n=476, t=−5.1). Crowded-long funding is a warning, not an invitation.</li>
-        <li><strong>Holding event shorts.</strong> The hack fade's own entries flip to <code>−2.2%</code> excess
-          by day 7. Event edges are measured in hours, not weeks.</li>
-        <li><strong>Shorting whale distribution at swing horizons.</strong> Bearish whale_position held a week
-          measured <code>−6.6%</code> excess in that ledger.</li>
+        <li><strong>Chasing listings.</strong> Buying listing announcements has measured worse than
+          holding BTC at every horizon we looked at, before the price jump you pay for.</li>
+        <li><strong>Buying funding squeezes.</strong> Bullish funding signals have measured worse than
+          holding BTC over the next day. Crowded-long funding is a warning, not an invitation.</li>
+        <li><strong>Holding event shorts.</strong> The hack fade's own entries turn against you within
+          a week. Event edges are measured in hours, not weeks.</li>
+        <li><strong>Shorting whale distribution at swing horizons.</strong> Bearish whale_position held for a week
+          has measured clearly worse than holding BTC.</li>
       </ul>
       <p class="docs-tip">Agents can pull the current inverted cells programmatically:
         <code>get_anti_predictive_cells</code> over <a href="/docs/mcp">MCP</a> — cells where the measured
         edge points against the signal's own direction.</p>
-      <p class="docs-tip">All figures: forward ledger through 2026-07-17, entries since 2026-06-03,
-        vs same-window BTC baseline.</p>
+      <p class="docs-tip">Findings from our record up to July 2026, against BTC over the same window. Today's figures: <a href="/proof">/proof</a>.</p>
     </div>
 
     <div class="card">
