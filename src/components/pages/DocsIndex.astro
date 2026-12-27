@@ -311,7 +311,7 @@ const macroPulseResponse = JSON.stringify({
       <ul>
         <li set:html={t("It is <strong>not</strong> investment advice, a recommendation, a solicitation, a personalized strategy, or any form of advisory service.")}></li>
         <li set:html={t("It is <strong>not</strong> tailored to your portfolio, risk tolerance, or jurisdiction. The same data is published to every subscriber.")}></li>
-        <li set:html={t("Reference levels are <strong>analytical pivots</strong> derived from order-book S/R or models — not instructions to enter, exit, or stop a trade.")}></li>
+        <li set:html={t("Reference levels are <strong>analytical pivots</strong> derived from past price turns or models — not instructions to enter, exit, or stop a trade.")}></li>
         <li set:html={t("n0brains does <strong>not</strong> execute trades, hold custody of funds, or act as a broker, adviser, or fiduciary.")}></li>
         <li>{t("Past performance — including the simulated results on")} <a href={navHref("/proof", locale)}>/proof</a> — <span set:html={t("does <strong>not</strong> guarantee future results. Signals can and will be wrong.")}></span></li>
       </ul>
@@ -549,7 +549,7 @@ const macroPulseResponse = JSON.stringify({
           <tr><td><code>reference_price</code></td><td>float</td><td>{t("trade_signal only — algorithmic reference price (analytical, not an entry recommendation)")}</td></tr>
           <tr><td><code>invalidation_level</code></td><td>float</td><td>{t("trade_signal only — price that would falsify the signal's thesis")}</td></tr>
           <tr><td><code>target_level</code></td><td>float</td><td>{t("trade_signal only — nearest analytical target in the signal's direction")}</td></tr>
-          <tr><td><code>levels_basis</code></td><td>string</td><td>{t("trade_signal only — sr_touches (order-book S/R) or model (derived)")}</td></tr>
+          <tr><td><code>levels_basis</code></td><td>string</td><td>{t("trade_signal only — sr_touches (support/resistance from past price turns) or model (derived)")}</td></tr>
           <tr><td><code>resistance_low</code> / <code>resistance_high</code></td><td>float</td><td set:html={t("The resistance level's <strong>zone band</strong> (S/R is an area, not a line) — the price range of the touch cluster. Target the zone edge, not the midpoint.")}></td></tr>
           <tr><td><code>support_low</code> / <code>support_high</code></td><td>float</td><td>{t("The support level's zone band — same idea on the support side.")}</td></tr>
           <tr><td><code>resistance_flipped</code> / <code>support_flipped</code></td><td>bool</td><td set:html={t("<strong>Polarity flip:</strong> true when this level was originally the opposite role and price has since broken through it (old support now acting as resistance, or vice versa). A flipped level is real but carries a slightly lower strength weight.")}></td></tr>
@@ -575,7 +575,7 @@ const macroPulseResponse = JSON.stringify({
 
     <div class="card">
       <h2 id="levels">GET /levels/{'{coin}'}</h2>
-      <p>{t("Returns nearest support/resistance from the Hyperliquid order book — as zones (each level carries its price band), with polarity-flip tracking (a broken support is surfaced as resistance, and vice versa).")}</p>
+      <p>{t("Returns nearest support/resistance from past price turns and CME futures gaps — as zones (each level carries its price band), with polarity-flip tracking (a broken support is surfaced as resistance, and vice versa).")}</p>
       <pre><code set:html={levelsResponse} /></pre>
     </div>
 
@@ -661,7 +661,7 @@ const macroPulseResponse = JSON.stringify({
         <li><strong>Stealth Accumulation</strong> - <span set:html={t("Background scanner pulls Etherscan V2 <code>tokentx</code> per tracked wallet every 30 min. Flags wallet receiving same ERC20 in ≥3 fragmented buys totaling ≥$500K within 24 h — catches quiet accumulation before whale-alert feeds.")}></span></li>
         <li><strong>On-Chain Whale Tracking</strong> - {t("Large ETH transfers to/from exchanges via Alchemy WebSocket, plus Hyperliquid leaderboard consensus from top traders.")}</li>
         <li><strong>L/S Ratios</strong> - {t("Bybit, Binance, Gate.io positioning data")}</li>
-        <li><strong>S/R Levels</strong> - {t("Real-time support/resistance from Hyperliquid order book")}</li>
+        <li><strong>S/R Levels</strong> - {t("Support/resistance from past price turns and CME futures gaps")}</li>
         <li><strong>Macro Conditions</strong> - {t("Daily deterministic FRED macro composite and high-impact calendar context; per-asset bias only when available.")}</li>
         <li><strong>X (Twitter) API</strong> - {t("Verified live lanes via official X API v2: on-chain research (@lookonchain, @spotonchain, @arkham), official exchange announcements (@binance, @coinbase, @CoinbaseAssets, @upbit_global), and active macro/news context (@DBdaily). Retired or silent accounts are excluded from health expectations and public source claims. Retweets and replies are filtered.")}</li>
       </ol>

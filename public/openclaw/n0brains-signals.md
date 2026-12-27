@@ -161,7 +161,7 @@ curl https://api.n0brains.com/signals/195 -H "X-API-Key: $NB_API_KEY"
 get_levels(coin: string) -> LevelsResponse
 ```
 
-`coin` is the bare ticker. Levels come from the Hyperliquid order book; liquid majors only.
+`coin` is the bare ticker. Levels come from past price turns and CME futures gaps; liquid majors only.
 
 ```jsonc
 {
