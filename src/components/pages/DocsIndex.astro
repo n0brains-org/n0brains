@@ -30,6 +30,7 @@ const signalsResponse = JSON.stringify({
     trade_quality_score: 0.61,
     trade_quality_band: "B",
     expected_move_pct: null,
+    expected_move_covers_cost: null,
     regime_at_signal: "risk-off",
     timestamp: 1778555605,
     expires_at: 1778570005,
@@ -544,7 +545,8 @@ const macroPulseResponse = JSON.stringify({
           <tr><td><code>channel</code></td><td>string</td><td>{t("Pro only - Specific channel/feed")}</td></tr>
           <tr><td><code>trade_quality_score</code></td><td>float</td><td>{t("0.0–1.0 composite signal quality (regime + confidence + corroboration)")}</td></tr>
           <tr><td><code>trade_quality_band</code></td><td>string</td><td>{t("A+/A/B/C/D quality band — A+ ≥ 0.85, A ≥ 0.70, B ≥ 0.55, C ≥ 0.40")}</td></tr>
-          <tr><td><code>expected_move_pct</code></td><td>float|null</td><td>{t("Estimated move size as % of price based on nearest S/R delta + ATR")}</td></tr>
+          <tr><td><code>expected_move_pct</code></td><td>float|null</td><td>{t("Distance from the price at the signal to its support or resistance level, in % of price. Null when no level is within 5%")}</td></tr>
+          <tr><td><code>expected_move_covers_cost</code></td><td>bool|null</td><td>{t("Whether that distance is larger than 0.13%, the round-trip cost of a futures trade on Hyperliquid without funding; spot costs more. Null when the distance is not known")}</td></tr>
           <tr><td><code>type_performance</code></td><td>object</td><td set:html={t("This signal type's measured record: <code>{excess_pct, hit_rate, proven, n}</code> — forward return vs BTC at 1h, hit rate, whether it passed the 30-day test (<code>proven</code> is only the field's name, not a promise), sample size")}></td></tr>
           <tr><td><code>reference_price</code></td><td>float</td><td>{t("trade_signal only — algorithmic reference price (analytical, not an entry recommendation)")}</td></tr>
           <tr><td><code>invalidation_level</code></td><td>float</td><td>{t("trade_signal only — price that would falsify the signal's thesis")}</td></tr>
