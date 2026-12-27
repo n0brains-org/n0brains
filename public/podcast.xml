@@ -19,7 +19,20 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology"/>
     <itunes:type>episodic</itunes:type>
-                                <item>
+                                    <item>
+      <title>Ep 11: Sovereignty, Liquidity, and the Economics of Risk</title>
+      <description>This episode analyzes sovereign Bitcoin holdings, structural Ethereum validator risks, and the upcoming FOMC minutes through the lens of strict market liquidity. We examine how professional positioning and data telemetry replace raw sentiment in navigating complex macroeconomic events.</description>
+      <itunes:summary>This episode analyzes sovereign Bitcoin holdings, structural Ethereum validator risks, and the upcoming FOMC minutes through the lens of strict market liquidity. We examine how professional positioning and data telemetry replace raw sentiment in navigating complex macroeconomic events.</itunes:summary>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+      <guid isPermaLink="false">n0brains-ep-11</guid>
+      <enclosure url="https://n0brains.com/podcast/ep-11-sovereignty-liquidity-and-the-economics-of-risk.mp3" length="7432749" type="audio/mpeg"/>
+      <itunes:duration>7:44</itunes:duration>
+      <itunes:episode>11</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:author>n0brains</itunes:author>
+    </item>
+
+    <item>
       <title>Ep 10: Quantum Shifts, Macro Squeezes, and Autonomous Agents</title>
       <description>We break down the sudden industry-wide race toward post-quantum security infrastructure and how to position around high-impact USD economic data. Markets do not care about vibes, which is why disciplined traders rely on verifiable data rather than short-term price guesses.</description>
       <itunes:summary>We break down the sudden industry-wide race toward post-quantum security infrastructure and how to position around high-impact USD economic data. Markets do not care about vibes, which is why disciplined traders rely on verifiable data rather than short-term price guesses.</itunes:summary>
