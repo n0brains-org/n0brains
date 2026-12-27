@@ -80,7 +80,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   let proVerified = null;
   const hasSession = () => !!jwt();
   const fmtPx = (p) => p >= 1000 ? "$" + p.toLocaleString(undefined, { maximumFractionDigits: 0 })
-    : "$" + p.toLocaleString(undefined, { maximumFractionDigits: p < 10 ? 4 : 2 });
+    : "$" + p.toLocaleString(undefined, p < 1 ? { maximumSignificantDigits: 4 }   // PEPE is $0.00000384, not $0
+      : { maximumFractionDigits: p < 10 ? 4 : 2 });
 
   function banner(cls, text) {
     const b = $("lv-banner");
