@@ -195,8 +195,8 @@ const trustResponse = JSON.stringify({
   asset: "PEPE",
   address: "0x6982508145454ce325ddbe47a25d4ec3d2311933",
   chain_id: "1",
-  trust_score: 0.82,
-  rug_probability: 0.18,
+  trust_score: 0.94,
+  rug_probability: 0.06,
   contract_risk: 0.10,
   insider_pct: 0.04,
   is_honeypot: false,
@@ -753,14 +753,14 @@ const macroPulseResponse = JSON.stringify({
 
     <div class="card">
       <h2 id="trust">GET /trust/{'{coin}'}</h2>
-      <p><em>{t("Pro tier only.")}</em> {t("Trust and scam scoring for a token ticker. Resolves the ticker to a contract address via DexScreener, then checks GoPlus Security for contract flags. Results are cached 6 hours per token address.")}</p>
+      <p><em>{t("Pro tier only.")}</em> {t("Trust and scam scoring for a token ticker. Finds the contract behind the ticker, or takes ?address= and ?chain=, then checks GoPlus Security for contract flags. Results are cached 6 hours per token address.")}</p>
       <pre><code set:html={trustResponse} /></pre>
       <h3>{t("Field Reference")}</h3>
       <table>
         <thead><tr><th>{t("Field")}</th><th>{t("Type")}</th><th>{t("Description")}</th></tr></thead>
         <tbody>
-          <tr><td><code>trust_score</code></td><td>float</td><td>{t("1.0 − rug_probability. Higher = safer.")}</td></tr>
-          <tr><td><code>rug_probability</code></td><td>float</td><td>{t("Composite: contract_risk×0.60 + liquidity_risk×0.20 + vol_liq_risk×0.10 + signal_history_risk×0.10")}</td></tr>
+          <tr><td><code>trust_score</code></td><td>float|null</td><td>{t("1.0 − rug_probability. Higher = safer. Null when it is not clear which token is meant or the contract could not be read; note says why")}</td></tr>
+          <tr><td><code>rug_probability</code></td><td>float|null</td><td>{t("Composite: contract_risk×0.60 + liquidity_risk×0.20 + vol_liq_risk×0.10 + signal_history_risk×0.10, each part 0 to 1. A token that cannot be sold is at least 0.95; a sell tax of 50% or more sets the value to at least that tax. In force since December 26, 2026")}</td></tr>
           <tr><td><code>contract_risk</code></td><td>float</td><td>{t("GoPlus-derived. Sums: honeypot (+0.50), mintable (+0.20), owner_can_change_balance (+0.25), upgradeable_proxy (+0.10), high_sell_tax, insider_pct")}</td></tr>
           <tr><td><code>insider_pct</code></td><td>float</td><td>{t("Creator + owner combined token holding percentage")}</td></tr>
           <tr><td><code>is_honeypot</code></td><td>bool</td><td>{t("GoPlus honeypot flag — token cannot be sold")}</td></tr>
