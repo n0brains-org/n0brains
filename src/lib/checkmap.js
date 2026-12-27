@@ -95,3 +95,16 @@ export function signed(x) {
   const r = Math.abs(x).toFixed(1);
   return (r === "0.0" ? "" : x > 0 ? "+" : "−") + r + "%";
 }
+
+/** The costs of the trade as the server counts them, one line per market. A part it does not know stays null and is said. */
+export function costLines(d) {
+  const c = d.costs || {};
+  // on spot a short is selling what you hold: one order, half a round trip
+  const half = (x) => (x == null ? null : Math.round(x * 5000) / 10000);
+  return ["spot", "futures"].filter((k) => c[k]).map((kind) => {
+    const l = c[kind], sell = kind === "spot" && d.side === "bearish", of = (x) => (sell ? half(x) : x ?? null);
+    const parts = [{ name: "fee", pct: of(l.fee_round_trip_pct) }, { name: "slippage", pct: of(l.slippage_round_trip_pct) }];
+    if ("funding_over_horizon_pct" in l) parts.push({ name: "funding", pct: l.funding_over_horizon_pct ?? null });
+    return { kind, sell, total: of(l.total_pct), parts };
+  });
+}
