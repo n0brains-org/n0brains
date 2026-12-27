@@ -23,7 +23,7 @@ const STAGES=[
  {no:"06",name:["Dedup ","collider"],desc:"Duplicate items slam together and merge. Content-hash and exact matches collapse; BGE-M3 semantic twins at 0.92 annihilate.",meta:'content · exact · <span class="d">semantic ≥ 0.92</span>'},
  {no:"07",name:["Enrichment ","core"],desc:"Seven intelligence layers lock into orbit: confidence decay, source accuracy, corroboration, manipulation, wallet DNA, trust, regime, historical edge.",meta:'<span class="k">+7 layers</span> attached'},
  {no:"08",name:["Scoring ","ladder"],desc:"score = source × urgency × decayed-confidence × IC. The item settles onto its band — A+ to D — with expected move and invalidation.",meta:'band A+ / A / B / C / D'},
- {no:"09",name:["Proven ","vault"],desc:"Only types proven per direction and regime — beating BTC, profitable at n≥30, clearing cost — pass as STRONG.",meta:'<span class="k">STRONG earned</span> · else notable / watch / <span class="d">none</span>'},
+ {no:"09",name:["Proven ","vault"],desc:"Only types proven per direction and regime — beating BTC, profitable at n≥30, clearing cost, steady over days — pass as STRONG.",meta:'<span class="k">STRONG earned</span> · else notable / watch / <span class="d">none</span>'},
  {no:"10",name:["Delivery ","hub"],desc:"The survivor is persisted and forward-measured, then forks down six channels — REST, WebSocket, Webhooks, MCP, x402 (Agentic.Market) and a pip-installable CLI.",meta:'<span class="k">persist</span> · measure · broadcast ×6'},
 ];
 const N=STAGES.length;
