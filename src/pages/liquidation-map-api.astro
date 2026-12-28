@@ -28,9 +28,10 @@ const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: f
 <div class="scroll" tabindex="0"><table class="t" style="--mw:820px"><thead><tr><th scope="col" style="width:38%">Call</th><th scope="col" style="width:62%">What comes back</th></tr></thead><tbody>
 <tr><th scope="row"><code>/liquidation-map/&#123;coin&#125;</code></th><td>Estimated dollars at each price level right now, long and short apart</td></tr>
 <tr><th scope="row"><code>/liquidation-heatmap/&#123;coin&#125;</code></th><td>The same over time: a grid of price and time, up to 180 days back</td></tr>
+<tr><th scope="row"><code>/liquidation-heatmaps?coins=BTC,ETH</code></th><td>The same grids for 1 to 20 coins in one call. Each map counts as one call</td></tr>
 <tr><th scope="row"><code>/liqmap/&#123;coin&#125;</code></th><td>Real positions read from Hyperliquid and GMX, not an estimate. For the coins with enough of them</td></tr>
 </tbody></table></div>
-<p class="p">Your Pro key reads all three. An agent can also buy one map for {call} in USDC, with no account: <code>/x402/liquidation-map/&#123;coin&#125;</code>. The same map is the MCP tool <code>get_liquidation_map</code>. <a href="/docs/">All calls</a></p></div></section>
+<p class="p">Your Pro key reads all of them. An agent can also buy one map for {call} in USDC, with no account: <code>/x402/liquidation-map/&#123;coin&#125;</code>. The same map is the MCP tool <code>get_liquidation_map</code>. <a href="/docs/">All calls</a></p></div></section>
 <section class="sec"><div class="wrap two" style="--min:420px;--gap:56px"><div class="col" style="gap:20px"><h2 class="h2">How is it calculated?</h2>
 <p class="p">Exchanges do not publish the liquidation price of each account. So the map is an estimate: how much open interest was built at which price, spread over leverage levels that we set from real liquidations.</p>
 <p class="p">On Hyperliquid and GMX the positions are public. There we read them one by one, and the answer says <code>"observed": true</code>.</p></div>

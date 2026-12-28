@@ -14,7 +14,7 @@ The historical pattern is clear. In the 90-day window after midterms, the market
 
 This is not a crash signal. It is a divergence signal.
 
-When Bitcoin and the S&P 500 move in lockstep, leverage builds. Funding rates spike. Everyone is long the same trade. When they diverge, that leverage unwinds. The **50% win rate** we are seeing now is actually a healthier baseline than the **80%+ correlation** we saw in late 2025. It means the market is pricing in two distinct narratives: one for traditional equities, and one for crypto-specific liquidity.
+When Bitcoin and the S&P 500 move in lockstep, leverage builds. Funding rates spike. Everyone is long the same trade. When they diverge, that leverage unwinds. The **50% figure** seen now is actually a healthier baseline than the **80%+ correlation** we saw in late 2025. It means the market is pricing in two distinct narratives: one for traditional equities, and one for crypto-specific liquidity.
 
 ## The Macro Pulse Shift
 
