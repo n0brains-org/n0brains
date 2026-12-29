@@ -38,7 +38,7 @@ Most crypto signal services ask you to trust a backtest. n0brains publishes its 
 |------|-------|-----------|-------|--------|
 | Free | $0/mo | 60 req/min | 15 min | REST and the free MCP tools, limited fields |
 | Pro  | $39.99/mo | 600 req/min | Real-time | REST + WebSocket + Webhooks, all fields, 2,000 liquidation map calls a day |
-| Data | $99/mo | 600 req/min | Real-time | Everything in Pro, 20,000 liquidation map calls a day, maps may be shown in your own product |
+| Data | $99/mo | 600 req/min | Real-time | Everything in Pro, 20,000 liquidation map calls a day |
 
 Sign up: https://n0brains.com/signup
 
@@ -151,7 +151,7 @@ Sign up: https://n0brains.com/signup
 | DELETE | /webhooks/{id} | Pro | Remove webhook |
 | GET | /webhooks | API Key | List your active webhooks |
 | WS | /stream | Pro | Real-time signal stream; key in the X-API-Key header, or ?api_key= where headers cannot be set |
-| POST | /mcp/ | API Key | MCP server: 53 tools, 21 free with any key; the tool list needs no key |
+| POST | /mcp/ | API Key | MCP server: 48 tools, 21 free with any key; the tool list needs no key |
 | POST | /agent/identity | None | An agent registers itself, see https://n0brains.com/auth.md |
 | GET | /x402/* | x402 (USDC on Base) | 19 pay-per-call routes from $0.002, no account, paid from the agent's own wallet. Prices: https://api.n0brains.com/.well-known/x402.json |
 

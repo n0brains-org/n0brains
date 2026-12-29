@@ -48,7 +48,7 @@ test("text from the API cannot become markup", () => {
 test("no page types a changing figure by hand", () => {
   for (const n of PAGES) {
     const body = src(n).split("---").slice(2).join("---");
-    assert.doesNotMatch(body, /\b(52|53|407)\b(?! ?(px|ch|%|\())|\$0\.\d|[Uu]pdated \d|\b(five|thirteen) (types|pass)/, n);
+    assert.doesNotMatch(body, /\b(48|52|53|407)\b(?! ?(px|ch|%|\())|\$0\.\d|[Uu]pdated \d|\b(five|thirteen) (types|pass)/, n);
     assert.match(body, /look="agent"/, n);
   }
 });

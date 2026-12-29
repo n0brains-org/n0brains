@@ -10,12 +10,12 @@ const groups = TOOL_GROUPS.map((g) => ({ group: g.group, pro: g.pro.filter((t) =
 const count = groups.reduce((n, g) => n + g.pro.length, 0);
 const ld = {
   "@context": "https://schema.org", "@type": "Product", name: "n0brains Pro", url: "https://n0brains.com/pro/",
-  description: `Real-time crypto signals, unlimited trade checks and all ${tools} MCP tools: positioning, liquidation maps, event history, token scam checks and a trade journal. Places no orders.`,
+  description: `Real-time crypto signals, unlimited trade checks and all ${tools} MCP tools: positioning, liquidation maps, event history and token scam checks. Places no orders.`,
   brand: { "@type": "Brand", name: "n0brains" }, category: "Market data subscription",
   offers: { "@type": "Offer", price: "39.99", priceCurrency: "USD", url: "https://n0brains.com/pro/", availability: "https://schema.org/InStock" },
 };
 ---
-<BaseLayout look="agent" title="n0brains Pro: what you get for $39.99 a month" exactTitle="n0brains Pro: what you get for $39.99 a month" description={`n0brains Pro adds ${count} tools to the free ones: who is crowded, where traders get liquidated, what an event did last time, token scam checks, a trade journal, real-time signals and unlimited checks. With real answers.`}>
+<BaseLayout look="agent" title="n0brains Pro: what you get for $39.99 a month" exactTitle="n0brains Pro: what you get for $39.99 a month" description={`n0brains Pro adds ${count} tools to the free ones: who is crowded, where traders get liquidated, what an event did last time, token scam checks, real-time signals and unlimited checks. With real answers.`}>
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 <div class="ag pro-page">
 <div class="top"><div class="wrap col" style="gap:26px">
