@@ -7,7 +7,6 @@ category: "smart-money"
 dataSources:
   - "CoinGecko API"
   - "n0brains Market Opens API"
-  - "n0brains Performance API"
   - "Hyperliquid API"
 ---
 
@@ -76,37 +75,6 @@ Ondo (ONDO, #47) is the highest-ranked trending coin outside of BTC/SOL/ZEC. The
 ### 4. Meme Coins — Speculative Tail
 Pepe (PEPE, #53), Pudgy Penguins (PENGU, #96), and Kishu Inu (KISHU, #813) represent the speculative end. KISHU at #813 market cap but #10 trending is a classic low-cap speculation signal — retail chasing moonshots while smart money rotates to BTC.
 
-## n0brains Performance Data: What Actually Works
-
-The n0brains signal performance tracker provides a 30-day lookback on which assets and signal types are actually profitable:
-
-| Signal Type | Total Signals | Wins | Avg PnL |
-|-------------|--------------|------|---------|
-| **Other** | 27 | 3 | **+0.29** |
-| Funding | 2 | 0 | -0.01 |
-| Sentiment | 47 | 1 | -0.07 |
-| Price | 11 | 0 | -0.08 |
-| Whale | 29 | 0 | -0.08 |
-| Regulatory | 14 | 1 | -0.32 |
-| Macro | 19 | 2 | -0.38 |
-| Listing | 7 | 0 | -0.90 |
-
-**Best performing coins (30-day):**
-| Coin | Signals | Wins | Avg PnL |
-|------|---------|------|---------|
-| **PENDLE** | 2 | **2** | **+5.88** |
-| **LINK** | 7 | **3** | **+0.58** |
-| SUI | 1 | 0 | +0.46 |
-| BNB | 2 | 0 | +0.32 |
-| XRP | 23 | 0 | +0.07 |
-| ETH | 20 | 0 | +0.01 |
-| BTC | 57 | 2 | -0.06 |
-| SOL | 19 | 0 | -0.29 |
-| HYPE | 11 | 0 | -0.65 |
-| ONDO | 3 | 0 | -4.67 |
-
-**Key insight**: LINK and PENDLE are the only coins with positive win rates and meaningful PnL. BTC has the most signals (57) but only 2 wins — it's being traded frequently but poorly. The "Other" signal type (which includes cross-asset correlations and unusual patterns) has the best risk-adjusted returns.
-
 ## Where Smart Money Is Actually Flowing
 
 | Destination | Confidence | Rationale |
@@ -115,27 +83,27 @@ The n0brains signal performance tracker provides a 30-day lookback on which asse
 | **AI tokens (TAO)** | Medium | Sustained trending + mid-cap rank |
 | **RWA (ONDO)** | Medium | Consistent trending, institutional narrative |
 | **Privacy (ZEC)** | Low-Medium | Trending but needs volume confirmation |
-| **LINK** | Medium | Best n0brains performance: 3/7 wins, +0.58 PnL |
-| **Solana (SOL)** | Medium | Always trending, but -0.29 avg PnL on signals |
+| **Solana (SOL)** | Medium | Always trending |
 | Meme coins | Low | Retail speculation, not smart money |
 
 ## Key Takeaways
 
 1. **BTC is the smart money trade right now.** 58.2% dominance in a down market = capital is hiding in Bitcoin.
 2. **The session flow is bearish.** All three majors below London opens = smart money sold during European hours and didn't buy back.
-3. **LINK is the dark horse.** Best n0brains signal performance: 43% win rate, +0.58 average PnL. The data says LINK, not SOL.
-4. **AI and RWA are the only alt narratives with genuine accumulation signals.** TAO and ONDO have both market cap substance and trending interest.
-5. **Privacy coins are the wildcard.** If ZEC and ZANO sustain their trending status, it could signal a new regulatory-driven narrative.
+3. **AI and RWA are the only alt narratives with genuine accumulation signals.** TAO and ONDO have both market cap substance and trending interest.
+4. **Privacy coins are the wildcard.** If ZEC and ZANO sustain their trending status, it could signal a new regulatory-driven narrative.
+
+How every n0brains signal did is on the [live record](/proof/), counted the same way for all of them.
 
 ## Get the Full Picture
 
-This analysis combines public data with **n0brains Market Opens** (session-by-session price tracking) and **n0brains Performance** (30-day signal track record). Both are available on all tiers:
+This analysis combines public data with **n0brains Market Opens** (session-by-session price tracking):
 
 ```bash
 # Market opens
 curl -H "X-API-Key: your_key" https://api.n0brains.com/market-opens
 
-# Performance stats (no auth required)
+# The live record (no auth required)
 curl https://api.n0brains.com/performance
 ```
 
@@ -143,4 +111,4 @@ For real-time signals with entry, stop-loss, and take-profit levels — plus the
 
 ## Methodology
 
-Trending data from CoinGecko Search/Trending API. Market cap and dominance from CoinGecko Global API. Session opens from n0brains Market Opens API. Signal performance from n0brains Performance API (30-day lookback). "Smart money" assessment based on: (1) market cap rank vs trending rank divergence, (2) BTC dominance trend, (3) session flow analysis, (4) n0brains signal performance data. Data pulled at approximately 05:30 UTC on May 14, 2026.
+Trending data from CoinGecko Search/Trending API. Market cap and dominance from CoinGecko Global API. Session opens from n0brains Market Opens API. "Smart money" assessment based on: (1) market cap rank vs trending rank divergence, (2) BTC dominance trend, (3) session flow analysis. Data pulled at approximately 05:30 UTC on May 14, 2026.
