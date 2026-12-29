@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const title = "Let Claude check your trade idea first | n0brains";
+const faq = [
+  ["Can it trade for me?", "No. None of the 53 tools places an order, and none asks for an exchange key. The decision stays with you."],
+  ["What is free?", "A free account gives 3 trade checks a day and 21 of the 53 tools. Positioning, the event outlook and the liquidation map need Pro."],
+  ["Does it keep anything?", "Yes. Each trade check is saved to your account's history, so you can look at it again. The privacy page says what is kept."],
+  ["Does it work with other assistants?", "Yes. ChatGPT, Gemini, Perplexity and others take the same address."],
+  ["Can the answer be wrong?", "Yes. The check says what stands in the way of the plan at that moment. It does not say where the price goes."],
+];
+const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+---
+<BaseLayout look="agent" title={title} exactTitle={title} description="Connect n0brains to Claude in a few steps and ask it what could go wrong with a trade before you enter. Free account, no exchange key, no orders.">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+<div class="ag">
+<div class="top"><div class="wrap two" style="--min:380px;--gap:56px"><div class="col" style="gap:24px"><h1 class="q1">Let Claude check your trade idea first</h1>
+<p class="lead">Tell Claude the trade you have in mind. It asks n0brains what could go wrong and answers in plain words: how far an ordinary day moves, how close the forced exit is, what news is coming.</p>
+<div class="row"><a href="/signup" class="b1">Get a free account</a><a href="#connect" class="b2">How to connect</a></div>
+<span class="m">It places no orders and asks for no exchange key.</span></div>
+<div class="col" style="gap:16px"><pre class="code" style="white-space:pre-wrap">We asked:
+I have a 5x Bitcoin long, no stop, and I go offline for two days. What could go wrong?
+
+Claude checked n0brains and found:
+Two ordinary days can move Bitcoin about 4.5%.
+About 19% down, the position is gone.
+With no stop, nobody is there to get you out.</pre><span class="m">One real run, Claude Sonnet 5.6, 27 Dec 2026, shortened and in our words</span></div>
+</div></div>
+<section id="connect" class="sec"><div class="wrap col" style="gap:28px"><h2 class="h2">How do I connect it?</h2>
+<div class="scroll" tabindex="0"><table class="t"><tbody>
+<tr><th scope="row" style="width:12%">1</th><td><a href="/signup">Open a free n0brains account</a>.</td></tr>
+<tr><th scope="row">2</th><td>In Claude, on the web or in the desktop app, open <b>Connectors</b> and choose <b>Add custom connector</b>.</td></tr>
+<tr><th scope="row">3</th><td>Paste this address: <code>https://api.n0brains.com/mcp/</code></td></tr>
+<tr><th scope="row">4</th><td>Sign in with your n0brains account when Claude asks.</td></tr>
+<tr><th scope="row">5</th><td>Ask your question and add: <b>Check n0brains first.</b></td></tr>
+</tbody></table></div>
+<p class="p">Menus read on 24 Dec 2026; they can move. Steps for other assistants are on <a href="/agents">the page for AI agents</a>.</p></div></section>
+<section class="sec"><div class="wrap col" style="gap:20px"><h2 class="h2">What can I ask?</h2><ul class="list">
+<li>I want to go long ETH at 10x with a stop 2% below. Check n0brains first. What am I missing?</li>
+<li>Where are support and resistance for Bitcoin right now?</li>
+<li>Which economic events are coming this week?</li></ul></div></section>
+<section class="sec"><div class="wrap col" style="gap:28px"><h2 class="h2">Short answers</h2><div class="scroll" tabindex="0"><table class="t"><tbody>{faq.map(([q, a]) => <tr><th scope="row" style="width:38%">{q}</th><td>{a}</td></tr>)}</tbody></table></div>
+<p class="p">Stuck, or a question before you start? Write to <a href="mailto:support@n0brains.com">support@n0brains.com</a>.</p>
+<p class="p">Claude is a product of Anthropic. n0brains is independent of it. Analytical content, not financial advice.</p></div></section>
+</div>
+</BaseLayout>
