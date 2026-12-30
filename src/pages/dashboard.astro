@@ -592,14 +592,15 @@ import DashShell from "../components/DashShell.astro";
       <div class="dg-foot">generated ${d.generated_at ? ago(new Date(d.generated_at).getTime() / 1000) + " ago" : "—"}</div>`;
   }
 
+  const EVENT_NOTE = "What happened, without a direction. Direction and confidence are given only for signal types that have passed the public test on /proof.";
   async function renderSignals() {
     const d = await apiGet("/signals?limit=6");
     const rows = (d.signals || []).map((s) => `
       <div class="sig-row">
         <span class="sa">${esc(s.asset)}</span>
         <span class="st">${esc(s.signal_type)}</span>
-        ${dirCh(s.direction)}
-        <span class="st">${esc(s.conviction || "")}</span>
+        ${s.direction ? dirCh(s.direction) : `<span class="ch" title="${EVENT_NOTE}">event</span>`}
+        ${s.direction ? `<span class="st">${esc(s.conviction || "")}</span>` : `<span class="st">${esc(s.urgency || "medium")} urgency</span>`}
         <span class="sage">${ago(s.timestamp)}</span>
       </div>`).join("");
     const delayNote = tier === "pro" ? "real-time" : "free tier — delayed 15 min";

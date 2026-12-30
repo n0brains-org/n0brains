@@ -14,12 +14,35 @@ const t = useTranslations(locale);
 const canonicalURL = new URL(Astro.url.pathname, "https://n0brains.com").href;
 
 const signalsResponse = JSON.stringify({
-  count: 3,
+  count: 2,
   signals: [{
+    id: 196,
+    asset: "ETH",
+    signal_type: "sentiment",
+    direction: null,
+    direction_status: "withheld_unproven",
+    urgency: "high",
+    summary: "Sharp negative social shift on ETH as funding flips and large holders trim.",
+    confidence: null,
+    confidence_status: "withheld_unproven",
+    conviction: null,
+    action_hint: null, // deprecated alias of conviction
+    corroborated: true,
+    score: null,
+    trade_quality_score: null,
+    trade_quality_band: null,
+    expected_move_pct: null,
+    expected_move_covers_cost: null,
+    regime_at_signal: "risk-off",
+    timestamp: 1778555800,
+    expires_at: 1778570200,
+    disclaimer: "Not financial advice. Past performance does not guarantee future results."
+  }, {
     id: 195,
     asset: null,
     signal_type: "regulatory",
     direction: "neutral",
+    direction_status: "neutral",
     urgency: "medium",
     summary: "Senate Banking Committee scheduled to vote on the Clarity Act crypto bill.",
     confidence: 0.15,
@@ -35,66 +58,6 @@ const signalsResponse = JSON.stringify({
     timestamp: 1778555605,
     expires_at: 1778570005,
     type_performance: {excess_pct: 0.30, hit_rate: 0.08, proven: false, n: 398},
-    disclaimer: "Analytical data only. Not financial advice."
-  }, {
-    id: 196,
-    asset: "ETH",
-    signal_type: "sentiment",
-    direction: "bearish",
-    urgency: "high",
-    summary: "Sharp negative social shift on ETH as funding flips and large holders trim.",
-    confidence: 0.71,
-    conviction: "strong",
-    action_hint: "trade_signal", // deprecated alias of conviction
-    corroborated: true,
-    score: 1.38,
-    trade_quality_score: 0.74,
-    trade_quality_band: "A",
-    regime_at_signal: "risk-off",
-    timestamp: 1778555800,
-    expires_at: 1778570200,
-    reference_price: 3210.00,
-    invalidation_level: 3274.20,
-    target_level: 3081.60,
-    levels_basis: "model",
-    type_performance: {excess_pct: 4.96, hit_rate: 0.61, proven: true, n: 1016},
-    historical_edge: {
-      cell: "sentiment|bearish|risk-off",
-      sample_n: 36, win_rate: 0.97, avg_pnl_pct: 7.19, median_pnl_pct: 6.90,
-      as_of: "2026-05-27T02:09:02+00:00"
-    },
-    disclaimer: "Analytical reference levels for informational purposes only. Not a recommendation to buy or sell, and not financial advice."
-  }, {
-    id: 197,
-    asset: "BTC",
-    signal_type: "regulatory",
-    direction: "bullish",
-    urgency: "medium",
-    summary: "Industry group endorses ETF approval extension; broader institutional access expected.",
-    confidence: 0.45,
-    conviction: "notable",
-    action_hint: "alert", // deprecated alias of conviction
-    corroborated: true,
-    score: 0.81,
-    trade_quality_score: 0.52,
-    trade_quality_band: "C",
-    regime_at_signal: "squeeze",
-    timestamp: 1778556100,
-    expires_at: 1778570500,
-    type_performance: {excess_pct: -2.10, hit_rate: 0.04, proven: false, n: 352},
-    historical_edge: {
-      cell: "regulatory|bullish|squeeze",
-      sample_n: 128, win_rate: 0.00, avg_pnl_pct: -4.91, median_pnl_pct: -4.65,
-      as_of: "2026-05-27T02:09:02+00:00"
-    },
-    paired_inverse: {
-      direction: "bearish",
-      basis: "historical_anti_predictive_cell",
-      implied_avg_pnl_pct: 4.91,
-      flipped_cell_stats: {n: 14, win_rate: 0.93, avg_pnl_pct: 3.92},
-      advisory_text: "Historical 0% win rate (128 samples) on bullish regulatory in squeeze regime suggests fade. Not a recommendation — informational only.",
-      citation: "De Bondt & Thaler 1985 JoF; Tetlock 2007 JoF; Chan 2003. Short-term overreaction to dramatic news reverses on horizon of days–weeks. Crypto: PLOS One 2024."
-    },
     disclaimer: "Analytical data only. Not financial advice."
   }],
   market_opens: {
@@ -157,12 +120,13 @@ const webhookDeliveryResponse = JSON.stringify({
     id: 195,
     asset: "BTC",
     signal_type: "whale",
-    direction: "bullish",
+    direction: null,
+    direction_status: "withheld_unproven",
     urgency: "high",
     summary: "Strategy buys 535 BTC for $43M",
-    confidence: 0.95,
-    score: 1.42,
-    trade_quality_band: "A",
+    confidence: null,
+    score: null,
+    trade_quality_band: null,
     regime_at_signal: "risk-on"
   }
 }, null, 2);
@@ -215,14 +179,14 @@ const similarResponse = JSON.stringify([
   {
     id: 182,
     similarity: 0.97,
-    summary: "BTC whale | bullish | high | Strategy loads 420 BTC at open",
-    metadata: {asset: "BTC", signal_type: "whale", direction: "bullish", urgency: "high", score: 1.38, timestamp: 1778551200}
+    summary: "BTC | whale | high | Strategy loads 420 BTC at open",
+    metadata: {asset: "BTC", signal_type: "whale", direction: null, direction_status: "withheld_unproven", urgency: "high", score: null, timestamp: 1778551200}
   },
   {
     id: 178,
     similarity: 0.94,
-    summary: "BTC whale | bullish | medium | Institutional wallet accumulates 310 BTC",
-    metadata: {asset: "BTC", signal_type: "whale", direction: "bullish", urgency: "medium", score: 1.10, timestamp: 1778548800}
+    summary: "BTC | whale | medium | Institutional wallet accumulates 310 BTC",
+    metadata: {asset: "BTC", signal_type: "whale", direction: null, direction_status: "withheld_unproven", urgency: "medium", score: null, timestamp: 1778548800}
   }
 ], null, 2);
 
@@ -242,7 +206,7 @@ const websocketExample = `wss://api.n0brains.com/stream
 X-API-Key: intel_sk_...   (header of the handshake; ?api_key= only where headers cannot be set)
 
 Signal received:
-{"type": "signal", "data": {"id": 195, "asset": "BTC", "signal_type": "whale", "direction": "bullish", "urgency": "high", "summary": "Strategy buys 535 BTC for $43M", "confidence": 0.95, "score": 1.42, "trade_quality_band": "A", "regime_at_signal": "risk-on"}}
+{"type": "signal", "data": {"id": 195, "asset": "BTC", "signal_type": "whale", "direction": null, "direction_status": "withheld_unproven", "urgency": "high", "summary": "Strategy buys 535 BTC for $43M", "confidence": null, "score": null, "trade_quality_band": null, "regime_at_signal": "risk-on"}}
 
 Ping/pong:
 send: "ping"
@@ -281,7 +245,7 @@ const macroPulseResponse = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "WebAPI",
     "name": "n0brains API",
-    "description": "REST + WebSocket + Webhook + MCP server API delivering scored market-intelligence signals across crypto AND the tokenized stock market — equities, indices, metals and commodities (NVDA, TSLA, S&P 500, gold, oil) on Hyperliquid HIP-3. Whales (Hyperliquid positions), funding, on-chain liquidation maps, options + ETF + stablecoin flows, macro bias, cross-asset spillover (how the stock market moves crypto and back), security feeds, X (Twitter) curated feed, and more. Each signal includes direction, urgency, confidence, asset class, and quality band. MCP endpoint drops into Claude Desktop, Cursor, Cline. Analytical data only, not financial advice.",
+    "description": "REST + WebSocket + Webhook + MCP server API delivering scored market-intelligence signals across crypto AND the tokenized stock market — equities, indices, metals and commodities (NVDA, TSLA, S&P 500, gold, oil) on Hyperliquid HIP-3. Whales (Hyperliquid positions), funding, on-chain liquidation maps, options + ETF + stablecoin flows, macro bias, cross-asset spillover (how the stock market moves crypto and back), security feeds, X (Twitter) curated feed, and more. Each signal says what happened, on which asset, when, from which sources and how urgent it is; direction and confidence are given only for signal types that have passed the public test on /proof. MCP endpoint drops into Claude Desktop, Cursor, Cline. Analytical data only, not financial advice.",
     "url": "https://n0brains.com/docs/",
     "documentation": "https://n0brains.com/docs/",
     "termsOfService": "https://n0brains.com/terms",
@@ -439,7 +403,7 @@ const macroPulseResponse = JSON.stringify({
           <tr><td><span class="method method-get">GET</span></td><td><code>/market-opens</code></td><td>API Key</td><td>{t("Session opening prices")}</td></tr>
           <tr><td><span class="method method-get">GET</span></td><td><code>/price/{'{coin}'}</code></td><td>{t("None")}</td><td>{t("Current spot/mid price for one coin (Hyperliquid)")}</td></tr>
           <tr><td><span class="method method-get">GET</span></td><td><code>/prices?coins=BTC,ETH,SOL</code></td><td>{t("None")}</td><td>{t("Batch current prices in one call")}</td></tr>
-          <tr><td><span class="method method-get">GET</span></td><td><code>/market-state/{'{coin}'}</code></td><td>Pro</td><td>{t("Per-coin consensus of the signal types that pass the 30-day test — direction, confidence, regime, top drivers")}</td></tr>
+          <tr><td><span class="method method-get">GET</span></td><td><code>/market-state/{'{coin}'}</code></td><td>Pro</td><td>{t("Per-coin consensus over the recent signals: direction, confidence, regime, top drivers. The side of a driver is given only when its type has passed the public test on /proof")}</td></tr>
           <tr><td><span class="method method-get">GET</span></td><td><code>/state</code></td><td>Pro</td><td>{t("Unified market state — regime + composite, macro pack, signal types that pass the 30-day test, per-coin rollup in one call")}</td></tr>
           <tr><td><span class="method method-get">GET</span></td><td><code>/state/{'{coin}'}</code></td><td>Pro</td><td>{t("One-call per-coin view — price, market-state, regime + composite, levels, technical indicators, liqmap target. When reads point opposite ways, conflicting_reads names each one, what it measures and the next high-impact event; otherwise it is null")}</td></tr>
           <tr><td><span class="method method-get">GET</span></td><td><code>/plan/{'{coin}'}</code></td><td>Pro</td><td>{t("Assembled trade plan — direction, entry, strongest target (strength-weighted, not nearest), stop, risk/reward, sizing hint, options context (put/call + skew), and warnings (max-pain timing against the trade, entry near a liq cluster). The synthesis layer over /state + /levels + /options")}</td></tr>
@@ -458,7 +422,7 @@ const macroPulseResponse = JSON.stringify({
           <tr><td><span class="method method-get">GET</span></td><td><code>/flows</code></td><td>Pro</td><td>{t("Cross-asset flows — crypto rotation, crypto-vs-tradfi OI split by asset class, and institutional posture (ETF / COT / 13F, descriptive). Answers \"where are funds going, and is the market buying something other than crypto?\"")}</td></tr>
           <tr><td><span class="method method-get">GET</span></td><td><code>/market-map</code></td><td>Pro</td><td>{t("Composite of /regime + /liquidity + /flows in one call — the full cross-asset market picture.")}</td></tr>
           <tr><td><span class="method method-get">GET</span></td><td><code>/discovery</code></td><td>Pro</td><td set:html={t("Emergent-edge discovery — corroboration class-combinations mined from the shadow ledger vs realized forward returns, ranked by measured edge (honesty-gated). Surfaces patterns nobody hand-coded. <code>status=accruing</code> until the ledger fills.")}></td></tr>
-          <tr><td><span class="method method-get">GET</span></td><td><code>/positioning/{'{coin}'}</code></td><td>Pro</td><td>{t("Positioning of one coin: funding crowding, taker flow, options, whale stance and event caution in one read")}</td></tr>
+          <tr><td><span class="method method-get">GET</span></td><td><code>/positioning/{'{coin}'}</code></td><td>Pro</td><td>{t("Positioning of one coin: funding crowding, taker flow, options, liquidation clusters and event caution in one read. Whale position signals are listed as events and count in the score once their type has passed the public test on /proof")}</td></tr>
           <tr><td><span class="method method-get">GET</span></td><td><code>/cheatsheet/{'{coin}'}</code></td><td>API Key (BTC, ETH), Pro (all)</td><td>{t("Every nearby level of one coin as a single price ladder, each with its measured hold rate")}</td></tr>
           <tr><td><span class="method method-get">GET</span></td><td><code>/trend</code></td><td>API Key</td><td>{t("Daily trend reading for BTC, ETH and SOL under a frozen rule, with its own forward record")}</td></tr>
           <tr><td><span class="method method-get">GET</span></td><td><code>/calendar</code></td><td>API Key</td><td>{t("Scheduled macro and earnings events, with consensus, previous and actual values")}</td></tr>
@@ -503,15 +467,15 @@ const macroPulseResponse = JSON.stringify({
         <tbody>
           <tr><td><code>asset</code></td><td>string</td><td>{t("Filter by ticker (e.g. BTC)")}</td></tr>
           <tr><td><code>signal_type</code></td><td>string</td><td>regulatory, whale, whale_position, sentiment, price, hack, listing, macro, macro_flow, macro_pulse, liquidation, funding, deleverage, unlock, research, other.</td></tr>
-          <tr><td><code>direction</code></td><td>string</td><td>bullish, bearish, neutral</td></tr>
+          <tr><td><code>direction</code></td><td>string</td><td>{t("bullish, bearish, neutral. Matches only signals whose value is shown: direction_status proven or neutral")}</td></tr>
           <tr><td><code>urgency</code></td><td>string</td><td>high, medium, low</td></tr>
           <tr><td><code>limit</code></td><td>int</td><td>1-200 (default 50)</td></tr>
           <tr><td><code>offset</code></td><td>int</td><td>{t("Pagination offset (default 0)")}</td></tr>
           <tr><td><code>include_opens</code></td><td>bool</td><td>{t("Include market opening prices (default true)")}</td></tr>
-          <tr><td><code>min_confidence</code></td><td>float</td><td>{t("Minimum confidence score (0.0–1.0, default 0.0)")}</td></tr>
-          <tr><td><code>min_score</code></td><td>float</td><td>{t("Minimum signal score (default 0.0)")}</td></tr>
-          <tr><td><code>band</code></td><td>string</td><td>{t("Filter by trade quality band: A+, A, B, C, D")}</td></tr>
-          <tr><td><code>min_trade_quality</code></td><td>float</td><td>{t("Minimum trade quality score (0.0–1.0, default 0.0)")}</td></tr>
+          <tr><td><code>min_confidence</code></td><td>float</td><td>{t("Minimum confidence score (0.0–1.0, default 0.0). Matches only signals whose value is shown: direction_status proven or neutral")}</td></tr>
+          <tr><td><code>min_score</code></td><td>float</td><td>{t("Minimum signal score (default 0.0). Matches only signals whose value is shown: direction_status proven or neutral")}</td></tr>
+          <tr><td><code>band</code></td><td>string</td><td>{t("Filter by trade quality band: A+, A, B, C, D. Matches only signals whose value is shown: direction_status proven or neutral")}</td></tr>
+          <tr><td><code>min_trade_quality</code></td><td>float</td><td>{t("Minimum trade quality score (0.0–1.0, default 0.0). Matches only signals whose value is shown: direction_status proven or neutral")}</td></tr>
           <tr><td><code>proven_only</code></td><td>bool</td><td>{t("Only signal types that passed the 30-day test: beat BTC, profitable and steady over days, per direction (default false)")}</td></tr>
           <tr><td><code>tradeable_only</code></td><td>bool</td><td set:html={t("Only <code>conviction=strong</code> signals (default false)")}></td></tr>
         </tbody>
@@ -525,27 +489,30 @@ const macroPulseResponse = JSON.stringify({
 
     <div class="card">
       <h2 id="signal-fields">{t("Signal Fields")}</h2>
+      <p set:html={t("Every signal is an event: what happened, on which asset, when, from which sources and how urgent it is. Direction and confidence are given only for signal types that have passed the public test on <a href=\"/proof\">/proof</a>. <code>direction_status</code> says which of the two you have.")}></p>
+      <p set:html={t("On an event (<code>withheld_unproven</code>) these fields are null: <code>direction</code>, <code>confidence</code>, <code>conviction</code>, <code>action_hint</code>, <code>score</code>, <code>trade_quality_*</code>, <code>expected_move_*</code>. <code>type_performance</code>, <code>historical_edge</code>, <code>paired_inverse</code> and the price levels are left out.")}></p>
       <table>
         <thead><tr><th>{t("Field")}</th><th>{t("Type")}</th><th>{t("Description")}</th></tr></thead>
         <tbody>
           <tr><td><code>id</code></td><td>int</td><td>{t("Unique signal ID")}</td></tr>
           <tr><td><code>asset</code></td><td>string|null</td><td>{t("Ticker symbol or null if market-wide")}</td></tr>
           <tr><td><code>signal_type</code></td><td>string</td><td>regulatory, whale, whale_position, sentiment, price, hack, listing, unlock, research, macro, macro_flow, macro_pulse, liquidation, funding, deleverage, other</td></tr>
-          <tr><td><code>direction</code></td><td>string</td><td>bullish, bearish, neutral</td></tr>
+          <tr><td><code>direction</code></td><td>string|null</td><td>{t("bullish, bearish, neutral; null on an event")}</td></tr>
+          <tr><td><code>direction_status</code></td><td>string</td><td set:html={t("<code>proven</code> (this type has passed the public test for this side), <code>neutral</code>, or <code>withheld_unproven</code> (an event)")}></td></tr>
           <tr><td><code>urgency</code></td><td>string</td><td>high, medium, low</td></tr>
           <tr><td><code>summary</code></td><td>string</td><td>{t("Max 100 char description")}</td></tr>
-          <tr><td><code>confidence</code></td><td>float</td><td>{t("0.0-1.0, calibrated P(win) — per-signal-type binned empirical win rate from closed-trade outcomes (not a raw LLM score). Updated weekly.")}</td></tr>
-          <tr><td><code>conviction</code></td><td>string</td><td set:html={t("<code>strong</code>, <code>notable</code>, <code>watch</code>, <code>none</code> — our analytical rating of a signal's strength (not a trade instruction). <strong>strong</strong> is data-driven: it applies only to signal types whose measured forward-return record clears our statistical bar (see <a href=\"/proof\">/proof</a>), at the top of that type's score distribution, and only when the expected move clears round-trip trading cost (a move too small to beat fees + slippage is downgraded to <code>notable</code>). Use this field.")}></td></tr>
-          <tr><td><code>action_hint</code></td><td>string</td><td set:html={t("<em>Deprecated</em> — the prior name for <code>conviction</code> (<code>trade_signal</code>↔strong, <code>alert</code>↔notable, <code>monitor</code>↔watch, <code>ignore</code>↔none). Still emitted this release for backward compatibility; will be removed. Migrate to <code>conviction</code>.")}></td></tr>
+          <tr><td><code>confidence</code></td><td>float|null</td><td>{t("0.0-1.0, calibrated P(win) — per-signal-type binned empirical win rate from closed-trade outcomes (not a raw LLM score). Updated weekly.")}</td></tr>
+          <tr><td><code>conviction</code></td><td>string|null</td><td set:html={t("<code>strong</code>, <code>notable</code>, <code>watch</code>, <code>none</code> — our analytical rating of a signal's strength (not a trade instruction). <strong>strong</strong> is data-driven: it applies only to signal types whose measured forward-return record clears our statistical bar (see <a href=\"/proof\">/proof</a>), at the top of that type's score distribution, and only when the expected move clears round-trip trading cost (a move too small to beat fees + slippage is downgraded to <code>notable</code>). Use this field.")}></td></tr>
+          <tr><td><code>action_hint</code></td><td>string|null</td><td set:html={t("<em>Deprecated</em> — the prior name for <code>conviction</code> (<code>trade_signal</code>↔strong, <code>alert</code>↔notable, <code>monitor</code>↔watch, <code>ignore</code>↔none). Still emitted this release for backward compatibility; will be removed. Migrate to <code>conviction</code>.")}></td></tr>
           <tr><td><code>corroborated</code></td><td>bool</td><td>{t("True when multiple sources confirm the asset AND recent reads don't net-contradict the direction (direction-aware — a bullish call isn't confirmed by bearish chatter on the same coin)")}</td></tr>
-          <tr><td><code>score</code></td><td>float</td><td>{t("IC-weighted composite: source_weight x urgency x calibrated_confidence x signal-type information coefficient")}</td></tr>
+          <tr><td><code>score</code></td><td>float|null</td><td>{t("IC-weighted composite: source_weight x urgency x calibrated_confidence x signal-type information coefficient")}</td></tr>
           <tr><td><code>timestamp</code></td><td>int</td><td>{t("Unix epoch (seconds)")}</td></tr>
           <tr><td><code>expires_at</code></td><td>int</td><td>{t("When this signal expires")}</td></tr>
           <tr><td><code>sources</code></td><td>array</td><td>{t("Pro only - Source names that contributed")}</td></tr>
           <tr><td><code>source</code></td><td>string</td><td>{t("Pro only - Primary source name")}</td></tr>
           <tr><td><code>channel</code></td><td>string</td><td>{t("Pro only - Specific channel/feed")}</td></tr>
-          <tr><td><code>trade_quality_score</code></td><td>float</td><td>{t("0.0–1.0 composite signal quality (regime + confidence + corroboration)")}</td></tr>
-          <tr><td><code>trade_quality_band</code></td><td>string</td><td>{t("A+/A/B/C/D quality band — A+ ≥ 0.85, A ≥ 0.70, B ≥ 0.55, C ≥ 0.40")}</td></tr>
+          <tr><td><code>trade_quality_score</code></td><td>float|null</td><td>{t("0.0–1.0 composite signal quality (regime + confidence + corroboration)")}</td></tr>
+          <tr><td><code>trade_quality_band</code></td><td>string|null</td><td>{t("A+/A/B/C/D quality band — A+ ≥ 0.85, A ≥ 0.70, B ≥ 0.55, C ≥ 0.40")}</td></tr>
           <tr><td><code>expected_move_pct</code></td><td>float|null</td><td>{t("Distance from the price at the signal to its support or resistance level, in % of price. Null when no level is within 5%")}</td></tr>
           <tr><td><code>expected_move_covers_cost</code></td><td>bool|null</td><td>{t("Whether that distance is larger than 0.13%, the round-trip cost of a futures trade on Hyperliquid without funding; spot costs more. Null when the distance is not known")}</td></tr>
           <tr><td><code>type_performance</code></td><td>object</td><td set:html={t("This signal type's measured record: <code>{excess_pct, hit_rate, proven, n}</code> — forward return vs BTC at 1h, hit rate, whether it passed the 30-day test (<code>proven</code> is only the field's name, not a promise), sample size")}></td></tr>
@@ -571,9 +538,9 @@ const macroPulseResponse = JSON.stringify({
 
     <div class="card">
       <h2 id="historical-edge">{t("Historical Edge & Paired Inverse")}</h2>
-      <p set:html={t("Every signal carries a <code>historical_edge</code> object describing measured forward returns of past signals in the same <code>(signal_type × direction × regime_at_signal)</code> cell. Stats are refreshed weekly. The fields are descriptive — they do not gate, size, or recommend.")}></p>
-      <p set:html={t("When a cell is empirically anti-predictive (n ≥ 30 closed trades, win rate ≤ 30%, average PnL ≤ -2%), the signal also carries a <code>paired_inverse</code> object. It surfaces the contrarian-direction reading of the same event alongside a citation to peer-reviewed short-term reversal literature (De Bondt & Thaler 1985, Tetlock 2007, Chan 2003, PLOS One 2024). It is presented as data, not a recommendation: the <code>flipped_cell_stats</code> field shows how the opposite-direction cell has actually performed historically, which is often weaker than the <code>implied_avg_pnl_pct</code> would suggest in pure-inversion terms.")}></p>
-      <p set:html={t("Use these fields to interpret signal quality in context. A signal with a strong <code>historical_edge</code> (high win_rate, large avg_pnl_pct, large sample_n) is more reliable than the same signal in a cell where the edge is weak or inverted. The cell stats and any paired-inverse advisory are intended for your own analysis — they are not trade recommendations, and we do not suggest position sizes or leverage.")}></p>
+      <p set:html={t("A signal whose type has passed the public test on <a href=\"/proof\">/proof</a> carries a <code>historical_edge</code> object describing measured forward returns of past signals in the same <code>(signal_type × direction × regime_at_signal)</code> cell. Stats are refreshed weekly. The fields are descriptive — they do not gate, size, or recommend.")}></p>
+      <p set:html={t("When the cell of such a signal is empirically anti-predictive (n ≥ 30 closed trades, win rate ≤ 30%, average PnL ≤ -2%), it also carries a <code>paired_inverse</code> object. It surfaces the contrarian-direction reading of the same event alongside a citation to peer-reviewed short-term reversal literature (De Bondt & Thaler 1985, Tetlock 2007, Chan 2003, PLOS One 2024). It is presented as data, not a recommendation: the <code>flipped_cell_stats</code> field shows how the opposite-direction cell has actually performed historically, which is often weaker than the <code>implied_avg_pnl_pct</code> would suggest in pure-inversion terms.")}></p>
+      <p set:html={t("Use these fields to read a signal in context: they show how earlier signals of the same cell went, and over how many cases. The cell stats and any paired-inverse advisory are intended for your own analysis — they are not trade recommendations, and we do not suggest position sizes or leverage.")}></p>
     </div>
 
     <div class="card">
@@ -729,8 +696,8 @@ const macroPulseResponse = JSON.stringify({
           <tr><td><code>narrative_velocity</code></td><td>float</td><td>{t("Rate of new signals per hour in 1h window")}</td></tr>
           <tr><td><code>narrative_decay_rate</code></td><td>float</td><td>{t("How quickly signal volume is falling (0 = growing, 1 = cold)")}</td></tr>
           <tr><td><code>manipulation_probability</code></td><td>float</td><td>{t("0.0–1.0. Elevated if ≥3 independent source types fire same direction within 5 min")}</td></tr>
-          <tr><td><code>dominant_direction</code></td><td>string</td><td>{t("bullish, bearish, or neutral (majority vote across window)")}</td></tr>
-          <tr><td><code>direction_conviction</code></td><td>float</td><td>{t("Fraction of signals matching dominant direction")}</td></tr>
+          <tr><td><code>dominant_direction</code></td><td>string|null</td><td>{t("bullish, bearish, or neutral (majority vote across window). Null when the window holds a single signal of a type that has not passed the public test on /proof")}</td></tr>
+          <tr><td><code>direction_conviction</code></td><td>float|null</td><td>{t("Fraction of signals matching dominant direction")}</td></tr>
           <tr><td><code>source_diversity</code></td><td>int</td><td>{t("Number of distinct source types in 1h window")}</td></tr>
           <tr><td><code>signal_count_1h</code> / <code>4h</code> / <code>24h</code></td><td>int</td><td>{t("Raw signal count per rolling window")}</td></tr>
         </tbody>

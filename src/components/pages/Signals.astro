@@ -16,13 +16,13 @@ const day = when(f.types.at).split(",")[0];
 
 &#123;"delayed_seconds": 900, "items": [
   &#123;"signal_type": "price",
-   "asset": "ETH", "direction": "bearish",
+   "asset": "ARB", "urgency": "high",
    "summary": "EXTREME long CROWDING on
                Binance top traders"&#125;,
-  &#123;"signal_type": "dex_flow",
-   "asset": "XRP", "direction": "bullish",
-   "summary": "XRP DEX shows bullish
-               demand imbalance"&#125;]&#125;</pre><span class="m">Two items from the real feed, 22 Dec 2026, shortened</span></div>
+  &#123;"signal_type": "macro",
+   "asset": "BTC", "urgency": "medium",
+   "summary": "USDC mint: $30M newly
+               issued"&#125;]&#125;</pre><span class="m">Two events from the feed, 30 Dec 2026, shortened</span></div>
 </div>
 </div>
 <section id="ways" class="sec"><div class="wrap col" style="gap:28px"><h2 class="h2">How can I receive the signals?</h2>
@@ -40,11 +40,11 @@ const day = when(f.types.at).split(",")[0];
 </div>
 <div class="scroll" tabindex="0"><table class="t" style="--mw:640px"><thead><tr><th scope="col" style="width:30%">Field</th><th scope="col" style="width:70%">What it tells you</th></tr>
 </thead><tbody>
-<tr><th scope="row">Type, asset and direction</th><td>What happened, where, and which way it leans</td></tr>
-<tr><th scope="row">Confidence</th><td>How strong the evidence was, reduced as the signal ages</td></tr>
-<tr><th scope="row">Conviction</th><td>strong, notable, watch or none. Strong is only for types that pass our test</td></tr>
+<tr><th scope="row">Type, asset and summary</th><td>What happened and where</td></tr>
+<tr><th scope="row">Urgency</th><td>high, medium or low</td></tr>
+<tr><th scope="row">Direction, confidence and conviction</th><td>Which way it leans and how strong the evidence was. Given only for types that have passed our public test; every other signal is an event</td></tr>
 <tr><th scope="row">Agreement</th><td>How many independent sources saw the same thing</td></tr>
-<tr><th scope="row">Past record</th><td>How this type did before, with the number of cases</td></tr>
+<tr><th scope="row">Past record</th><td>How each type did before, with the number of cases, on the <a href="/proof">record page</a></td></tr>
 <tr><th scope="row">Time</th><td>When it was seen and how late it reached you</td></tr>
 </tbody></table></div>
 </div>

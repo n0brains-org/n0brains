@@ -98,11 +98,12 @@ const checkTradeExample =
 // ── REST track (no MCP client needed — works with ANY agent) ──────────
 const restOneLiner =
 `Use the n0brains API at https://api.n0brains.com with header X-API-Key: ${KEY}
-It returns scored crypto intelligence signals. Before answering any market
-question, GET /signals (filter with ?asset=BTC&signal_type=whale&urgency=high)
-and cite what you find. Read the "conviction" field: strong > notable > watch
-> none — an evidence-strength label, not a directive or probability. Analysis,
-not financial advice — never place trades.`;
+It returns market events as signals. Before answering any market question,
+GET /signals (filter with ?asset=BTC&signal_type=whale&urgency=high) and cite
+what you find. Read "direction_status":
+only "proven" signals (their type passed the public test on /proof) carry a
+direction and a confidence. The others are events: say what happened and name
+no side. Analysis, not financial advice — never place trades.`;
 
 // ── Prompt library (jobs for a connected agent) ───────────────────────
 const checkFirst =
@@ -134,16 +135,17 @@ const tradeAware =
   auth header: X-API-Key: ${KEY}
 
 Before answering any "should I buy/sell/hold X" question, ALWAYS:
-  1. GET /signals?asset=<COIN>  — read direction, conviction, score, summary.
-     conviction: strong > notable > watch > none — an evidence-strength label,
-     not a directive or probability.
+  1. GET /signals?asset=<COIN>  — what happened: type, summary, urgency, sources.
+     A direction and a confidence are given only when direction_status is
+     "proven" (the type passed the public test on /proof). The others are
+     events: tell me what happened and name no side.
   2. GET /levels/<COIN>          — nearest support/resistance (as zones, with
      polarity-flip tracking) for entry/stop framing.
   3. GET /macro                  — current regime + calendar risk; per-asset
      bias only when supported.
 
-Then give a structured read: bias, the signals behind it, key levels, and what
-would invalidate it. End with "Analysis only, not financial advice." Never
+Then give a structured read: what happened, any direction the API gives, key
+levels, and what would change the picture. End with "Analysis only, not financial advice." Never
 recommend a position size or leverage, and never execute a trade.`;
 
 const macroBrief =
@@ -194,9 +196,9 @@ const sentDivergence =
   GET /sentiment/<COIN>  — returns lean (bullish/bearish/mixed), net_sentiment,
     volume, velocity (recent vs older chatter), accelerating, top_sources.
 Flag a DIVERGENCE when sentiment lean is strongly one way and accelerating, but
-the asset's recent signals (GET /signals?asset=<COIN>) point the other way — a
-possible crowd-vs-flow mismatch. Report lean, velocity, the contradicting signal,
-and which side has the on-chain/flow evidence. Analysis only, not financial advice.`;
+the events in the asset's recent signals (GET /signals?asset=<COIN>) do not fit it,
+for example large deposits to exchanges while chatter is bullish — a possible
+crowd-vs-flow mismatch. Report lean, velocity and the event you compare it with. Analysis only, not financial advice.`;
 
 const promptCards = [
   { id: "job-checkfirst", title: "Ask n0brains first — pre-trade check", sub: "Before any trade, POST /check and get what works against it, what supports it and what would change that — crypto and tokenized stocks. The flagship.", code: checkFirst },

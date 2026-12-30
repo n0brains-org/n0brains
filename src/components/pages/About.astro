@@ -16,7 +16,7 @@ const steps = [
   },
   {
     n: "02", title: "Classify", tag: "llm classify pool",
-    desc: "An LLM pool tags every event into one of 15 signal types — with direction, confidence, and asset scope. A local model anchors the pool, with extra lanes absorbing burst volume so classification keeps pace with the feed.",
+    desc: "An LLM pool tags every event with one of 15 signal types and the asset it is about. Direction and confidence are given only for types that have passed the public test on /proof. A local model anchors the pool, with extra lanes absorbing burst volume so classification keeps pace with the feed.",
   },
   {
     n: "03", title: "Corroborate", tag: "cross-referenced",
@@ -45,7 +45,7 @@ const steps = [
       <p class="ab-kicker"><span class="ab-dash"></span><span data-scramble>{t("about · the audit desk")}</span></p>
       <h1 class="ab-h1">{t("RAW DATA IN.")}<br /><span class="accent">{t("SIGNALS OUT.")}</span></h1>
       <p class="ab-lede">
-        <strong>n0brains</strong> {t("is a market-intelligence API. Dozens of live lanes monitor Telegram, blockchains, exchanges, government filings, and social media around the clock. An LLM classification pool tags every event, cross-references across sources, and scores it for confidence — before the opportunity disappears.")}
+        <strong>n0brains</strong> {t("is a market-intelligence API. Dozens of live lanes monitor Telegram, blockchains, exchanges, government filings, and social media around the clock. An LLM classification pool tags every event and cross-references it across sources.")}
       </p>
       <p class="ab-signoff">{t("You get the signal. You decide what to do with it.")}</p>
     </div>
