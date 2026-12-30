@@ -7,7 +7,6 @@ export const TOOL_GROUPS = [
   {"group": "Attention and scam checks", "free": [], "pro": ["get_trust", "get_manipulation", "get_narrative", "get_sentiment", "get_mindshare", "get_mindshare_coin", "find_similar_signals"]},
   {"group": "Signal feed", "free": ["list_signals", "get_signal", "get_signals_since"], "pro": ["get_signal_with_context"]},
   {"group": "Record", "free": ["get_proof", "get_performance", "get_asset_class_proof", "get_check_history"], "pro": ["get_discovery", "get_anti_predictive_cells"]},
-  {"group": "Trade journal", "free": [], "pro": ["log_trade", "amend_trade", "close_trade", "void_trade", "get_journal"]},
   {"group": "Help", "free": ["get_playbook", "get_checkable_assets", "get_usage", "health"], "pro": []},
 ];
 export const FREE_TOOLS = TOOL_GROUPS.flatMap((g) => g.free);

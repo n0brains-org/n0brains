@@ -33,12 +33,6 @@ export const PRO = {
   get_signal_with_context: { ask: "What surrounds this signal?", get: "The signal, nearby price levels and the economic reading in one answer" },
   get_discovery: { ask: "Which signal combinations are being tested?", get: "Combinations measured against later prices, with the ones that failed", rest: "/discovery", call: "discovery" },
   get_anti_predictive_cells: { ask: "Which signals should I ignore?", get: "Signal types that have been wrong too often to trust" },
-
-  log_trade: { ask: "Can it remember my trade?", get: "Saves your entry with the market conditions at that moment" },
-  amend_trade: { ask: "I moved my stop. Can it note that?", get: "Changes stop, target, size or reason of an open trade" },
-  close_trade: { ask: "How did that trade go?", get: "Result, worst point and best point, measured from real prices" },
-  void_trade: { ask: "I logged that by mistake.", get: "Takes the trade out of your figures" },
-  get_journal: { ask: "How am I doing?", get: "Open trades with current result, and closed trades with theirs" },
 };
 
 // Real answers of our own API, shortened, read at the time given. "none" means a free key gets nothing on this question.
@@ -60,6 +54,5 @@ export const CHANGES = [
   { what: "Liquidation maps", free: "No, from 29 December 2026", pro: "Every coin, up to 180 days back, 2,000 calls a day" },
   { what: "Support and resistance", free: "From 29 December 2026: BTC and ETH", pro: "Every coin" },
   { what: "Push to your own system", free: "No", pro: "WebSocket and webhooks" },
-  { what: "Trade journal", free: "No", pro: "Yes, measured with real prices" },
   { what: "Support", free: "Community", pro: "Email" },
 ];

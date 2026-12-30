@@ -5,14 +5,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <BaseLayout title="privacy policy" description="n0brains privacy policy — how we handle your data.">
   <section class="about-section legal-page">
     <h1>privacy policy</h1>
-    <p class="legal-updated">Last updated: December 2026</p>
+    <p class="legal-updated">Last updated: December 29, 2026</p>
 
     <p>n0brains operates from the State of Illinois, United States, and acts as the data controller for the personal data described below. For privacy questions or to exercise your rights, contact <a href="mailto:support@n0brains.com">support@n0brains.com</a>.</p>
 
     <h2>1. information we collect</h2>
     <p><strong>Your account.</strong> When you register, we store your email address, a password hash, the version of the terms you accepted, and a keyed code made from your IP address, which we use against abuse. We never store the address itself with your account. We also store how you first reached the site: the campaign tags in the link, the site that linked to you, and the first page you opened. If you subscribe to Pro, Stripe processes the payment. We never see or store your card number.</p>
     <p><strong>Requests.</strong> When you use the API with an account, we log the time, the endpoint, the status code and the response time. The endpoint can name the asset you asked about. For the MCP server we log which tool was called. We do not log request bodies or the answers we send, with the exceptions in the next paragraph.</p>
-    <p><strong>What you ask us to check or record.</strong> A trade check is stored: the asset, spot or futures, side, entry, stop, target, leverage and horizon you sent, our result, and later how the price moved. You can read your own checks back with get_check_history. A check without an account is stored with a keyed code made from your IP address. If you use the trade journal, we store what you write there, including size and notes. If you set up a webhook or a watchlist, we store its address or its assets.</p>
+    <p><strong>What you ask us to check or record.</strong> A trade check is stored: the asset, spot or futures, side, entry, stop, target, leverage and horizon you sent, our result, and later how the price moved. You can read your own checks back with get_check_history. A check without an account is stored with a keyed code made from your IP address. A chart picture you drop on the trade check page is read by our own model, is not stored and goes to nobody else. The trade journal closed on December 29, 2026; what was written there stays until the account is deleted. If you set up a webhook or a watchlist, we store its address or its assets.</p>
     <p><strong>Sign-ins and devices.</strong> We store your active sessions with a device name. If you allow push notifications in the mobile app, we store the push token of the device.</p>
     <p><strong>Paid calls without an account (x402).</strong> We store the time, the route, the amount, the public transaction hash, and a coded form of the paying wallet address.</p>
 
@@ -32,7 +32,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <li><strong>Cloudflare</strong> carries all traffic to our site and API, so it sees your IP address. Its Turnstile check runs on the trade check page to keep bots out.</li>
       <li><strong>Google Fonts</strong> serves the fonts of our pages. Your browser asks Google for them and so shows Google your IP address.</li>
       <li><strong>Binance, CoinGecko and Hyperliquid</strong> serve prices to some chart pages. Your browser asks them directly and so shows them your IP address and the asset you opened.</li>
-      <li><strong>Google Gemini</strong> reads a chart picture you drop on the trade check page, only when our own model cannot. It looks for the asset, the time frame and drawn lines.</li>
       <li><strong>Google and Apple</strong>: Google's Firebase carries the mobile app's push notifications. If you sign in with Google or Apple, that company confirms who you are.</li>
       <li><strong>Coinbase</strong> settles paid calls (x402) and sees the payment.</li>
     </ul>
@@ -42,7 +41,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <p>To see which pages are opened and what kind of site links to us, each page load requests one tiny static file (a page-load mark) whose name holds only a page group and a source class — for example <code>/m/check/google.txt</code>. The check page asks for three more such files, one per step: an example result opened, a check sent, a result shown (never which trade). A mark sets no cookie, stores nothing in your browser, carries no identifier and goes to no third party; we read only daily totals per name.</p>
 
     <h2>6. data deletion</h2>
-    <p>You can delete your account in the app or by emailing <a href="mailto:support@n0brains.com">support@n0brains.com</a>. We then remove your email, password hash, sign-up details, journal, webhooks and watchlist, and switch off your keys and sessions. Trade checks and payment records stay, and request logs stay until their 90 days are over, linked only to an internal number that no longer leads to your email. The Stripe customer ID also stays, for refunds and disputes. Backup copies keep older data until they are replaced, normally within about a month.</p>
+    <p>You can delete your account in the app or by emailing <a href="mailto:support@n0brains.com">support@n0brains.com</a>. We then remove your email, password hash, sign-up details, journal, webhooks, watchlist and push notification tokens, and switch off your keys and sessions. Trade checks and payment records stay, and request logs stay until their 90 days are over, linked only to an internal number that no longer leads to your email. The Stripe customer ID also stays, for refunds and disputes. Backup copies keep older data until they are replaced, normally within about a month.</p>
 
     <h2>7. security</h2>
     <p>We use TLS for all public connections, bcrypt for passwords, and signed tokens for sign-in. API keys are stored as hashes.</p>

@@ -9,7 +9,7 @@ import { useTranslations, toLocale, navHref } from "../../i18n/ui";
    question, then hand the agent a job from the prompt library.
 
    Every number, config shape, and auth path on this page is verified
-   against the LIVE API (2026-07-29): 52 MCP tools total, 20 on a free
+   against the LIVE API (2026-12-29): 48 MCP tools total, 21 on a free
    key (authoritative -32001 free_tools list), ?api_key= URL auth
    confirmed working end-to-end, check_trade example is a real response.
    ---------------------------------------------------------------------- */
@@ -461,11 +461,10 @@ const howToJsonLd = JSON.stringify({
           <table>
             <thead><tr><th></th><th>{t("Free — $0")}</th><th>{t("Pro — $39.99/mo")}</th></tr></thead>
             <tbody>
-              <tr><td>{t("MCP tools")}</td><td>21 ({t("incl.")} <code>check_trade</code>, signals, levels, prices, macro, regime, calendar, proof, long/short, check history, usage)</td><td>{t("all 52")}</td></tr>
+              <tr><td>{t("MCP tools")}</td><td>21 ({t("incl.")} <code>check_trade</code>, signals, levels, prices, macro, regime, calendar, proof, long/short, check history, usage)</td><td>{t("all 48")}</td></tr>
               <tr><td><code>check_trade</code></td><td>{t("3 / day")}</td><td>{t("unlimited")}</td></tr>
               <tr><td>{t("Signal feed")}</td><td>{t("15-min delay")}</td><td>{t("real-time")}</td></tr>
               <tr><td>{t("Rate limit")}</td><td>60 req/min</td><td>600 req/min</td></tr>
-              <tr><td>{t("Trade journal")}</td><td>—</td><td><code>log_trade</code> / <code>close_trade</code> / <code>get_journal</code> {t("— entries snapshotted, outcomes resolved from real candles")}</td></tr>
               <tr><td>{t("Streams")}</td><td>{t("REST polling")}</td><td>WebSocket + webhooks</td></tr>
             </tbody>
           </table>
