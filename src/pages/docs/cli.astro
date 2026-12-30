@@ -16,7 +16,7 @@ n0brains liquidation-map BTC | jq '.densest_long_liq_zone, .densest_short_liq_zo
 n0brains proof
 
 # Stream high-urgency events into a bot (needs: pip install websockets)
-n0brains stream | jq -c 'select(.urgency=="high")'`;
+n0brains stream | jq -c 'select(.data.urgency=="high")'`;
 ---
 
 <BaseLayout title={title} description="n0brains CLI — zero-dependency command-line access to the crypto intelligence API. JSON on stdout, built for trading agents and shell pipelines.">
