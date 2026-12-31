@@ -9,7 +9,7 @@ export const PRO = {
   get_trade_plan: { ask: "What would a plan for this coin look like?", get: "Direction, entry, target, stop and warnings. When the readings disagree it says so and gives no plan", rest: "/plan/{coin}", call: "plan" },
   rank_trades: { ask: "Which of these coins has the clearer setup?", get: "Plans for several coins side by side", rest: "/rank", call: "rank" },
 
-  get_positioning: { ask: "Who is crowded, and on which side?", get: "Funding, buyers against sellers, order book, open interest, options and large traders, each with its own reading", rest: "/positioning/{coin}", call: "positioning" },
+  get_positioning: { ask: "Who is crowded, and on which side?", get: "Funding, buyers against sellers, order book, open interest, options and liquidation levels, each with its own reading", rest: "/positioning/{coin}", call: "positioning" },
   get_liquidation_map: { ask: "Where would traders be forced out?", get: "Price zones where long and short positions get liquidated, for every coin", rest: "/liqmap/{coin}" },
   get_indicators: { ask: "What do the chart indicators say?", get: "RSI, MACD, moving averages, Stochastic and Fibonacci levels, daily and weekly", rest: "/indicators/{coin}" },
   get_options: { ask: "What are options traders afraid of?", get: "Implied volatility, the price of downside cover and put to call ratio, for BTC and ETH", rest: "/options/{coin}" },

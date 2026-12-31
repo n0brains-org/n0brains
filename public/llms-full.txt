@@ -4,7 +4,7 @@
 
 ## What it is
 
-n0brains ingests from 30+ real-time sources, classifies every market event via LLM pipeline, cross-corroborates across sources, and scores it. Each signal includes direction (bullish/bearish/neutral), urgency, confidence, a conviction rating (strong/notable/watch/none), entry/stop/take-profit suggestions, and a composite quality band (A+/A/B/C/D). You get structured intelligence, not a firehose.
+n0brains ingests from 30+ real-time sources, classifies every market event via LLM pipeline, and cross-corroborates it across sources. Every signal is an event: what happened, on which asset, when, from which sources and how urgent it is. Direction, confidence, conviction, price levels and the quality band are given only for signal types that have passed the public test at https://n0brains.com/proof; `direction_status` on each signal says which of the two you have. Not financial advice.
 
 ---
 
@@ -17,7 +17,7 @@ Most crypto signal services ask you to trust a backtest. n0brains publishes its 
 ## Live charts (free & interactive) — https://n0brains.com/charts
 
 - **Win-rate scoreboard** (/charts/win-rate) — the measured per-type win-rate, excess return vs Bitcoin, sample size, and confidence interval, visualized; the demoted/failed types shown alongside with the reason.
-- **Market-state gauge** (/charts/market-state) — a live bull/bear/neutral directional consensus per coin, built from the signal types that pass the 30-day test and regime-vetoed. BTC + ETH free; Pro unlocks the drivers, invalidation level, and liquidation-map target.
+- **Market-state gauge** (/charts/market-state) — a live bull/bear/neutral directional consensus per coin over the recent signals, regime-vetoed. BTC + ETH free; Pro unlocks the drivers (the side of a driver is given only when its type has passed the public test), invalidation level, and liquidation-map target.
 - **Liquidation heatmap** (/charts/liqmap) — REAL on-chain DEX positions (Hyperliquid + GMX) binned into liquidation clusters over time, plus a modeled CEX estimate from open-interest history, with price candles overlaid. Part of Pro: every coin and up to 180 days.
 - **Support/resistance** (/charts/levels) — zones from past price turns, on live price; BTC/ETH free.
 
@@ -108,14 +108,14 @@ Sign up: https://n0brains.com/signup
 | GET | /market-opens | API Key | Crypto session opening prices (BTC/ETH/SOL) — Tokyo/London/NY |
 | GET | /price/{coin} | None | Current spot/mid price for one coin (Hyperliquid) |
 | GET | /prices?coins=… | None | Batch current prices in one call |
-| GET | /market-state/{coin} | Pro | Per-coin consensus of the types that pass the 30-day test — direction, confidence, regime, drivers |
+| GET | /market-state/{coin} | Pro | Per-coin consensus over the recent signals: direction, confidence, regime, drivers. The side of a driver is given only when its type has passed the public test on /proof |
 | GET | /directional/{coin} | Pro | Alias of /market-state/{coin} |
 | GET | /state | Pro | Unified market state — regime + composite, macro pack, types that pass the 30-day test, per-coin rollup |
 | GET | /state/{coin} | Pro | One-call per-coin view — price, market-state, levels, indicators, liqmap target |
 | GET | /state/{coin}/brief | Pro | LLM-written prose analysis over /state, grounded only in our data |
 | GET | /macro | API Key | Daily macro conditions/regime; per-asset bias when available |
 | GET | /macro?history=N | Pro | Last N macro reports (max 30) |
-| GET | /positioning/{coin} | Pro | Positioning of one coin in one read |
+| GET | /positioning/{coin} | Pro | Positioning of one coin in one read. Whale position signals are listed as events and count in the score once their type has passed the public test on /proof |
 | GET | /cheatsheet/{coin} | API Key (BTC, ETH), Pro (all) | Every nearby level as one price ladder, with measured hold rates |
 | GET | /plan/{coin} | Pro | Assembled trade plan |
 | GET | /rank?coins=… | Pro | Trade plans of several coins, ranked |
@@ -161,7 +161,7 @@ Sign up: https://n0brains.com/signup
 |-------|------|--------|
 | asset | string | Ticker, e.g. BTC, ETH, SOL |
 | signal_type | string | regulatory, whale, whale_position, sentiment, price, hack, listing, macro, macro_flow, macro_pulse, liquidation, funding, unlock, research, other |
-| direction | string | bullish, bearish, neutral |
+| direction | string | bullish, bearish, neutral. Matches only signals whose direction is shown |
 | urgency | string | high, medium, low |
 | limit | int | 1–200 (default 50) |
 | offset | int | Pagination offset (default 0) |
@@ -169,24 +169,27 @@ Sign up: https://n0brains.com/signup
 
 ### Signal Fields
 
+Every signal is an event. On a signal with `direction_status: withheld_unproven` these are null: direction, confidence, conviction, action_hint, score, trade_quality_*, expected_move_*; the price levels are left out. Do not guess a side for it.
+
 | Field | Type | Description |
 |-------|------|-------------|
 | id | int | Unique signal ID |
 | asset | string\|null | Ticker or null if market-wide |
 | signal_type | string | One of the filterable signal_type values above |
-| direction | string | bullish / bearish / neutral |
+| direction | string\|null | bullish / bearish / neutral; null on an event |
+| direction_status | string | proven (this type has passed the public test on /proof for this side) / neutral / withheld_unproven (an event) |
 | urgency | string | high / medium / low |
 | summary | string | ≤100 char description |
-| confidence | float | 0.0–1.0, LLM-assessed |
-| conviction | string | strong / notable / watch / none — our analytical rating of signal strength (not a trade instruction). `strong` applies only to types that pass the 30-day test (see /proof). Use this field. |
-| action_hint | string | DEPRECATED alias of conviction (trade_signal / alert / monitor / ignore → strong / notable / watch / none). Kept one release cycle; prefer `conviction`. |
+| confidence | float\|null | 0.0–1.0, LLM-assessed |
+| conviction | string\|null | strong / notable / watch / none — our analytical rating of signal strength (not a trade instruction). `strong` applies only to types that pass the 30-day test (see /proof). Use this field. |
+| action_hint | string\|null | DEPRECATED alias of conviction (trade_signal / alert / monitor / ignore → strong / notable / watch / none). Kept one release cycle; prefer `conviction`. |
 | corroborated | bool | True if multiple sources confirm |
-| score | float | source_weight × urgency_weight × confidence_decayed |
+| score | float\|null | source_weight × urgency_weight × confidence_decayed |
 | reference_price | float\|null | Price the two levels below are measured from. The three level fields come only with `conviction: strong` |
 | invalidation_level | float\|null | Price at which the reading no longer holds |
 | target_level | float\|null | Analytical target level. Data, not advice |
-| trade_quality_score | float | 0.0–1.0 composite (regime + confidence + corroboration) |
-| trade_quality_band | string | A+ ≥0.85, A ≥0.70, B ≥0.55, C ≥0.40, D below |
+| trade_quality_score | float\|null | 0.0–1.0 composite (regime + confidence + corroboration) |
+| trade_quality_band | string\|null | A+ ≥0.85, A ≥0.70, B ≥0.55, C ≥0.40, D below |
 | expected_move_pct | float\|null | Distance from the price at the signal to its support or resistance level, in % of price. Null when no level is within 5% |
 | expected_move_covers_cost | bool\|null | Whether that distance is larger than 0.13%, the round-trip cost of a futures trade on Hyperliquid without funding; spot costs more. Null when the distance is not known |
 | regime_at_signal | string | risk-on / risk-off / range / squeeze |
@@ -276,11 +279,12 @@ Works with OpenClaw, Claude Code, LangChain, AutoGPT, and any HTTP-capable agent
 GET /signals?asset=BTC&urgency=high
 ```
 
-**Full trade plan with live S/R:**
+**What happened, with live S/R:**
 ```
-GET /signals?asset=BTC&direction=bullish
+GET /signals?asset=BTC
 GET /levels/BTC
-→ combine entry from signal, stop from nearest support, TP from nearest resistance
+→ the events of the coin, with the nearest support and resistance around the price.
+  Name a direction only where direction_status is "proven"
 ```
 
 **Real-time reaction (Pro):**

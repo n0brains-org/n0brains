@@ -99,8 +99,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     const banner = document.getElementById("ms-banner");
     if (!d || d.error || !d.direction) {
       banner.className = "status-banner status-unknown";
-      banner.querySelector(".banner-text").textContent = "consensus unavailable (" + (d?.error || d?.detail || "fetch failed") + ")";
-      document.getElementById("ms-gauge").innerHTML = "<div class='wr-empty'>no data for " + coin + "</div>";
+      const one = d && d.direction_status;     // the server gives no consensus out of a single signal
+      banner.querySelector(".banner-text").textContent = one ? coin + ": no consensus, only one signal in the window" : "consensus unavailable (" + (d?.error || d?.detail || "fetch failed") + ")";
+      document.getElementById("ms-gauge").innerHTML = one ? "<div class='wr-empty'>a consensus needs several signals</div>" : "<div class='wr-empty'>no data for " + coin + "</div>";
       return;
     }
     const dirCls = d.direction === "bullish" ? "pos" : d.direction === "bearish" ? "neg" : "neu";

@@ -22,7 +22,7 @@ Agent guide as text: https://n0brains.com/agents.md (with the current record and
 
 ## What it is
 
-n0brains is a crypto signal API built for autonomous trading agents and systematic strategies. Every market event is classified, cross-corroborated across sources, and scored before it reaches the API. You get direction, urgency, confidence, entry/stop/take-profit hints — not a raw feed.
+n0brains is a crypto signal API built for autonomous trading agents and systematic strategies. Every market event is classified and cross-corroborated across sources before it reaches the API. You get what happened, on which asset, when, from which sources and how urgent it is. Direction and confidence are given only for signal types that have passed the public test at https://n0brains.com/proof. Not financial advice.
 
 ## What makes it different — we publish our win-rate
 

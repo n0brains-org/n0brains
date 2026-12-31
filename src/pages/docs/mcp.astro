@@ -187,8 +187,11 @@ Content-Type: application/json</code></pre>
     <p>Every signal-returning tool emits the same shape as our REST <code>/signals</code>
     endpoint:</p>
     <ul>
-      <li><code>historical_edge</code> — empirical win-rate cell, sample size, PnL stats</li>
-      <li><code>paired_inverse</code> — round-trip-cost-aware inverse-trade advisory</li>
+      <li><code>direction_status</code> — every signal is an event: what happened, on which asset, when, from which sources.
+        <code>direction</code> and <code>confidence</code> are given only for signal types that have passed the public test on
+        <a href="/proof">/proof</a> (<code>proven</code>); for the others they are null (<code>withheld_unproven</code>)</li>
+      <li><code>historical_edge</code> — with a signal whose type has passed: past results of its cell and the sample size</li>
+      <li><code>paired_inverse</code> — with such a signal: round-trip-cost-aware inverse-trade advisory</li>
       <li><code>calibration_inverted_in_cell</code> — when <code>true</code>, <code>confidence</code> is null (suppressed by design)</li>
       <li><code>signal_latency_secs</code> + <code>latency_quality</code> — freshness telemetry</li>
       <li><code>priced_in_score</code> + <code>priced_in_*</code> — how much the market already moved</li>

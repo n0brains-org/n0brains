@@ -32,18 +32,21 @@ const playbooks = [
     dirLabel: "short the named asset",
     title: "Security-event fade",
     thesis: "When a hack / exploit signal fires on an asset, the market reprices down over the first day. In our record up to July 2026 the move came in the FIRST 24 HOURS and was given back within a week, so this is strictly an intraday-to-24h play, never a swing short.",
-    entry: "A hack signal on a named asset with conviction “strong” (free tier sees it 15 min delayed; Pro real-time). Corroborated events (corroborated: true) are the cleaner subset.",
+    entry: "Only while the status line above says this card passes: a hack signal on a named asset, bearish, with conviction “strong” (free tier sees it 15 min delayed; Pro real-time). While the card stands down, hack signals are events: they say what happened and give no direction.",
     horizon: "24h — close at the horizon. The published stats are measured holding exactly that long.",
     behavior: "The move belongs to the first day: entries held for a week or longer gave it back and more. Exit discipline is the strategy. Today's figures are in the boxes above.",
     prompt:
 `Watch n0brains for hack signals. API: https://api.n0brains.com, header X-API-Key: ${KEY}
 Every 5 minutes: GET /signals?signal_type=hack&urgency=high&limit=5
 Rules:
-  1. Act only on conviction "strong", and only while /proof lists hack as
-     a passing type (GET /proof, check proven_horizon on the hack row).
-  2. Direction: bearish on the named asset. The measured edge is the FIRST
-     24 HOURS - plan the exit at the 24h mark. NEVER hold past 48h: the
-     forward ledger shows the move retraces and reverses by day 7.
+  1. First GET /proof. This playbook is on only while the hack row has
+     proven_horizon set and "bearish" in directions_proven. While it is off,
+     stand down: hack signals are then events without a direction, so tell
+     me what happened and make no trade plan from this playbook.
+  2. While it is on: use bearish signals with conviction "strong". The
+     record was measured over the FIRST 24 HOURS - plan the exit at the 24h
+     mark. NEVER hold past 48h: the forward ledger shows the move retraces
+     and reverses by day 7.
   3. Frame the stop with GET /levels/<COIN> (nearest resistance zone above).
   4. Read me the signal, the plan, and the invalidation. Analysis only,
      not financial advice - I place my own trades.`,
@@ -55,16 +58,19 @@ Rules:
     dirLabel: "long the flushed asset",
     title: "Deleverage rebound",
     thesis: "After a leverage flush (cascade of forced liquidations), price tends to snap back once forced sellers are done. This is the fastest cell in the library — it is measured at the 4-hour horizon.",
-    entry: "A deleverage signal with bullish direction and conviction “strong”. These fire after the cascade is measured, not during the knife.",
+    entry: "Only while the status line above says this card passes: a bullish deleverage signal with conviction “strong”. These fire after the cascade is measured, not during the knife. While the card stands down, deleverage signals are events: they say that a flush happened and give no direction.",
     horizon: "4h — this cell is measured at four hours, not a day. When it passes, take the bounce and be done.",
     behavior: "The bounce is small and short. It is measured at four hours, on fewer cases than the other cards. Today's figures are in the boxes above.",
     prompt:
 `Watch n0brains for post-cascade rebounds. API: https://api.n0brains.com, header X-API-Key: ${KEY}
 Every 5 minutes: GET /signals?signal_type=deleverage&limit=5
 Rules:
-  1. Act only on bullish direction + conviction "strong", and only while
-     /proof lists deleverage as passing (GET /proof, proven_horizon set).
-  2. The horizon is 4 HOURS. Plan entry immediately on signal and
+  1. First GET /proof. This playbook is on only while the deleverage row has
+     proven_horizon set and "bullish" in directions_proven. While it is off,
+     stand down: deleverage signals are then events without a direction, so tell
+     me what happened and make no trade plan from this playbook.
+  2. While it is on: use bullish signals with conviction "strong". The
+     horizon is 4 HOURS. Plan entry immediately on signal and
      the exit at the 4h mark - this is a bounce, not a position.
   3. Frame the stop below the nearest support zone: GET /levels/<COIN>.
   4. Report signal, plan, invalidation. Analysis only, not financial
@@ -77,17 +83,19 @@ Rules:
     dirLabel: "follow bullish prints only",
     title: "Whale-position follow",
     thesis: "Large on-chain / exchange position builds by tracked whales lean the market their way over the next day. Which side passes changes over time: the status line above says whether the bullish side passes now, and this card stands down when it does not.",
-    entry: "A whale_position signal, bullish direction, conviction “strong”. Skip bearish prints entirely as trade triggers.",
+    entry: "Only while the status line above says this card passes: a bullish whale_position signal with conviction “strong”. Skip bearish prints entirely as trade triggers. While the card stands down, whale_position signals are events: they say what the wallets did and give no direction.",
     horizon: "24h — measured at the one-day horizon, held to the horizon.",
     behavior: "The two sides behave differently: following bullish prints and following bearish prints are measured apart, and which one passes changes over time. Today's figures are in the boxes above.",
     prompt:
 `Track whale positioning with n0brains. API: https://api.n0brains.com, header X-API-Key: ${KEY}
 Every 10 minutes: GET /signals?signal_type=whale_position&limit=10
 Rules:
-  1. Trade triggers = bullish direction + conviction "strong" ONLY, and
-     only while /proof lists "bullish" in directions_proven for
-     whale_position. If it does not, take no trade from this playbook.
-  2. Horizon: 24 HOURS, exit at the mark.
+  1. First GET /proof. This playbook is on only while the whale_position row has
+     proven_horizon set and "bullish" in directions_proven. While it is off,
+     stand down: whale_position signals are then events without a direction, so tell
+     me what happened and make no trade plan from this playbook.
+  2. While it is on: triggers are bullish signals with conviction "strong"
+     ONLY. Horizon: 24 HOURS, exit at the mark.
   3. Frame stops with GET /levels/<COIN>; sanity-check the whole idea with
      POST /check before flagging it to me.
   4. Analysis only, not financial advice - I place my own trades.`,
@@ -120,6 +128,9 @@ Rules:
           <a href="/proof">public gate</a> (positive excess vs BTC over the same window, 95% CI lower
           bound above zero, sufficient sample). Each card checks the gate when the page loads and
           flips to <em>stand down</em> on its own.</li>
+        <li><strong>Direction only after the test.</strong> A signal carries a direction and a confidence only while
+          its type passes that gate for that side. At all other times it is an event: what happened, on which coin,
+          when and from which sources. There is nothing to wait for on a card that stands down.</li>
         <li><strong>Measured exits only.</strong> Published stats are measured holding to the stated
           horizon — the only exit the record currently supports. TP/SL ladders publish when the
           live exit corpus is large enough to defend them, and not before. Frame risk with

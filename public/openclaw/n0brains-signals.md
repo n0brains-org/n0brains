@@ -6,7 +6,7 @@ user-invocable: true
 
 # n0brains Signals
 
-You are now talking to the n0brains signal pipeline. Many watchers feed it: Telegram channels, RSS, on-chain wallets, exchange order books, government filings, social media. An LLM classifies every event, cross-corroborates it, scores it. The output is **a stream of actionable signals** with direction, confidence, and entry/SL/TP levels.
+You are now talking to the n0brains signal pipeline. Many watchers feed it: Telegram channels, RSS, on-chain wallets, exchange order books, government filings, social media. An LLM classifies every event, cross-corroborates it. The output is **a stream of events**: what happened, on which coin, when, from which sources and how urgent it is. Direction, confidence and price levels are given only for signal types that have passed the public test at https://n0brains.com/proof.
 
 **You decide what to do with the signal. n0brains never trades for you.** It is an intelligence layer; execution stays with the user or their dedicated trading agent.
 
@@ -92,7 +92,7 @@ The default question: "what's happening in the market right now?" Filter aggress
 get_signals(
   asset?:        string,          // "BTC", "ETH", "SOL"
   signal_type?:  SignalType,      // regulatory | whale | sentiment | price | hack | listing | macro | liquidation | funding | other
-  direction?:    "bullish" | "bearish" | "neutral",
+  direction?:    "bullish" | "bearish" | "neutral",   // matches only signals whose direction is shown
   urgency?:      "high" | "medium" | "low",
   limit?:        int,             // 1–200, default 50
   offset?:       int,             // default 0
@@ -104,22 +104,20 @@ Response:
 
 ```jsonc
 {
-  "count": 2,
+  "count": 1,
   "signals": [
     {
       "id": 195,
       "asset": "BTC",                // null = market-wide
       "signal_type": "whale",
-      "direction": "bullish",
+      "direction": null,             // given only when direction_status is "proven" or "neutral"
+      "direction_status": "withheld_unproven",  // an event: its type has not passed the public test on /proof
       "urgency": "high",
       "summary": "Strategy buys 535 BTC for $43M",
-      "confidence": 0.95,            // 0.0–1.0
-      "conviction": "strong",        // strong | notable | watch | none
+      "confidence": null,            // 0.0–1.0, given with the direction
+      "conviction": null,            // strong | notable | watch | none, given with the direction
       "corroborated": true,
-      "score": 1.42,                 // source_weight × urgency × confidence
-      "reference_price": 81262.50,   // the three levels come only with conviction "strong"
-      "invalidation_level": 80871.00,
-      "target_level": 81385.50,
+      "score": null,                 // source_weight × urgency × confidence, given with the direction
       "timestamp": 1778555605,
       "expires_at": 1778570005,
       // Pro tier only:
@@ -226,13 +224,13 @@ async def consume():
             if event.get("type") != "signal":
                 continue
             sig = event["data"]
-            if sig["score"] >= 1.3 and sig["urgency"] == "high":
+            if sig["urgency"] == "high":
                 await on_signal(sig)
 
 asyncio.run(consume())
 ```
 
-Pitfalls: `403` means Free tier — don't retry. Fire-and-forget — no replay; pair with periodic `get_signals` polling for catch-up. There are no filters on `/stream` — filter in code on `data.score` / `data.asset` / `data.signal_type`.
+Pitfalls: `403` means Free tier — don't retry. Fire-and-forget — no replay; pair with periodic `get_signals` polling for catch-up. There are no filters on `/stream` — filter in code on `data.urgency` / `data.asset` / `data.signal_type`.
 
 ---
 
@@ -255,7 +253,8 @@ Every error is `{"detail": "<string>"}`.
 
 - **Bias toward `get_signals` with filters.** Pulling the whole feed and post-filtering wastes rate and context.
 - **Respect `expires_at`.** Signals are time-bound; an expired signal is noise.
+- **An event names no side.** When `direction_status` is `withheld_unproven`, tell the user what happened and do not guess a direction. `direction`, `confidence`, `conviction`, `action_hint` and `score` are null there.
 - **Score is multiplicative, not absolute.** A score of 1.5 isn't "150% confident" — it's `source_weight × urgency × confidence`. Use it as a sort key, not a probability.
-- **`action_hint` is a suggestion**, not a command. `trade_signal` ≠ "execute this trade". The user — or the supervising agent — decides.
+- **`action_hint` is a suggestion**, not a command, and is given only with a direction. `trade_signal` ≠ "execute this trade". The user — or the supervising agent — decides.
 - **Every response carries a disclaimer** (`"Not financial advice. Past performance does not guarantee future results."`). Surface it the first time you summarize signals, then once per session.
 - **Never auto-trade.** n0brains is intelligence, not execution.
