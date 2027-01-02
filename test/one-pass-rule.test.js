@@ -28,6 +28,7 @@ test("a day without a passing type reads right", () => {
 test("a type that passes for one side says which", () => {
   const t = { signal_type: "x", n: 100, win_rate: 0.48, avg_net_pct: -0.04, excess_pct: 0.7, ci_low_pct: 0.2, tradeable: true, proven_horizons: ["4h", "24h"], directions_proven: ["bearish"] };
   assert.equal(rows([t])[0].status, "Passes (bearish), 4 and 24 hours");
+  assert.equal(rows([{ ...t, proven_horizons: ["30m"] }])[0].status, "Passes (bearish), 30 minutes");   // ops #834
   assert.equal(rows([{ ...t, directions_proven: ["bearish", "bullish"] }])[0].status, "Passes, 4 and 24 hours");
 });
 

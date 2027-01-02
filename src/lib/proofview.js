@@ -6,7 +6,7 @@
 // direction too, but its row shows both together, so the status names the side that passes. No page may decide a pass by
 // itself: they all read rows() (test/one-pass-rule.test.js).
 
-const H = { "1h": "1 hour", "4h": "4 hours", "24h": "24 hours", "7d": "7 days", "14d": "14 days", "30d": "30 days" };
+const H = { "5m": "5 minutes", "15m": "15 minutes", "30m": "30 minutes", "1h": "1 hour", "4h": "4 hours", "24h": "24 hours", "7d": "7 days", "14d": "14 days", "30d": "30 days" };
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
   "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
 
