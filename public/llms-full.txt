@@ -185,9 +185,11 @@ Every signal is an event. On a signal with `direction_status: withheld_unproven`
 | action_hint | string\|null | DEPRECATED alias of conviction (trade_signal / alert / monitor / ignore → strong / notable / watch / none). Kept one release cycle; prefer `conviction`. |
 | corroborated | bool | True if multiple sources confirm |
 | score | float\|null | source_weight × urgency_weight × confidence_decayed |
-| reference_price | float\|null | Price the two levels below are measured from. The three level fields come only with `conviction: strong` |
-| invalidation_level | float\|null | Price at which the reading no longer holds |
-| target_level | float\|null | Analytical target level. Data, not advice |
+| reference_price | float\|null | Price the two levels below are measured from. The level fields come only with `conviction: strong` |
+| invalidation_level | float\|null | Fixed distance from reference_price on the other side, set per signal type; not support or resistance. Missing for listing and hack |
+| target_level | float\|null | Fixed distance from reference_price in the signal's direction, set per signal type. Not shown to earn anything. Data, not advice |
+| horizon_secs | int | Time in seconds the two levels were set for. Missing for types without one |
+| levels_basis | string | `per_type_sweep` (best of 1,728 combinations on 30 days of May 2026, chosen and measured on the same days) or `fallback_model` (set by hand) |
 | trade_quality_score | float\|null | 0.0–1.0 composite (regime + confidence + corroboration) |
 | trade_quality_band | string\|null | A+ ≥0.85, A ≥0.70, B ≥0.55, C ≥0.40, D below |
 | expected_move_pct | float\|null | Distance from the price at the signal to its support or resistance level, in % of price. Null when no level is within 5% |
